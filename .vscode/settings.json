@@ -1,0 +1,19 @@
+{
+    "files.associations": {
+        "*.blade.php": "blade"
+    },
+    "emmet.includeLanguages": {
+        "blade": "html"
+    },
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "terminal.integrated.env.windows": {
+        "COMPOSER_IPRESOLVE": "4"
+    },
+    "files.exclude": {
+        "**/vendor": false,
+        "**/node_modules": true
+    }
+}
