@@ -1,0 +1,45 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Laravel: Serve (Backend)",
+            "type": "shell",
+            "command": "php artisan serve",
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Vite: Dev (Frontend)",
+            "type": "shell",
+            "command": "npm run dev",
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "ProjectLOA: Start Dev Server (Backend + Frontend)",
+            "dependsOn": [
+                "Laravel: Serve (Backend)",
+                "Vite: Dev (Frontend)"
+            ],
+            "dependsOrder": "parallel",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Laravel: Run Migrations",
+            "type": "shell",
+            "command": "php artisan migrate",
+            "problemMatcher": []
+        },
+        {
+            "label": "Laravel: Run Tests",
+            "type": "shell",
+            "command": "php artisan test",
+            "group": "test",
+            "problemMatcher": []
+        }
+    ]
+}

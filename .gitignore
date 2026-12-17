@@ -29,3 +29,7 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
+/database/*.sqlite
+*.log
+.DS_Store
+Thumbs.db
