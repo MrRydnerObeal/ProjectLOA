@@ -51,5 +51,36 @@ Route::view('/events', 'pages.events.index')->name('events.index');
 Route::view('/services', 'pages.services.index')->name('services.index');
 Route::view('/services/consultation', 'pages.services.consultation')->name('services.consultation');
 
+// Detail pages (the {slug} is passed to the view as $slug)
+Route::view('/academics/programs/{slug}', 'pages.academics.program-show')->name('academics.program');
+Route::view('/news/{slug}', 'pages.news.show')->name('news.show');
+Route::view('/events/{slug}', 'pages.events.show')->name('events.show');
+
 // Login button, Student Portal and Employee Portal
 Route::view('/login', 'auth.login')->name('login');
+
+// Portal (module 9). Front-end preview only.
+// TODO backend: add ->middleware('auth') once AuthController and roles exist.
+Route::prefix('portal')->name('portal.')->group(function () {
+    Route::view('/student', 'portal.student')->name('student');
+    Route::view('/employee', 'portal.employee')->name('employee');
+    Route::view('/profile', 'portal.profile')->name('profile');
+});
+
+// Admin dashboard, accounts and CMS (modules 9 and 10). Front-end preview only.
+// TODO backend: add ->middleware('auth') plus an admin-role check, and swap Route::view for the Admin controllers.
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::view('/', 'admin.dashboard')->name('dashboard');
+
+    Route::view('/accounts/students', 'admin.accounts.students')->name('accounts.students');
+    Route::view('/accounts/employees', 'admin.accounts.employees')->name('accounts.employees');
+    Route::view('/accounts/roles', 'admin.accounts.roles')->name('accounts.roles');
+
+    Route::view('/cms/homepage', 'admin.cms.homepage')->name('cms.homepage');
+    Route::view('/cms/about', 'admin.cms.about')->name('cms.about');
+    Route::view('/cms/academics', 'admin.cms.academics')->name('cms.academics');
+    Route::view('/cms/admissions', 'admin.cms.admissions')->name('cms.admissions');
+    Route::view('/cms/news-events', 'admin.cms.news-events')->name('cms.news-events');
+    Route::view('/cms/student-life', 'admin.cms.student-life')->name('cms.student-life');
+    Route::view('/cms/media', 'admin.cms.media')->name('cms.media');
+});

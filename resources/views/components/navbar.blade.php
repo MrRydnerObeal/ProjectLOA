@@ -47,15 +47,16 @@
         ],
     ];
 
-    $buttonBase = 'flex w-full cursor-pointer items-center justify-between gap-1 rounded-md px-3 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors hover:bg-indigo-50 hover:text-indigo-900 focus-visible:outline-2 focus-visible:outline-indigo-700 xl:w-auto';
+    $buttonBase = 'flex w-full cursor-pointer items-center justify-between gap-1 rounded-md px-3 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors hover:bg-indigo-50 hover:text-indigo-900 focus-visible:outline-2 focus-visible:outline-indigo-700 xl:w-auto xl:px-2';
     $itemBase = 'block rounded-md px-3 py-2 text-sm transition-colors hover:bg-indigo-50 hover:text-indigo-900 focus-visible:outline-2 focus-visible:outline-indigo-700';
     $active = 'bg-indigo-50 text-indigo-900';
     $inactive = 'text-slate-700';
 @endphp
 
 <header class="relative z-40 border-b-4 border-amber-400 bg-white shadow-sm" data-navbar>
-    <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 px-4 py-3" aria-label="Main navigation">
-        <a href="{{ route('home') }}" class="text-lg font-bold tracking-tight whitespace-nowrap text-indigo-950">
+    <nav class="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-4 px-4 py-3" aria-label="Main navigation">
+        <a href="{{ route('home') }}" class="flex items-center gap-3 text-lg font-bold tracking-tight whitespace-nowrap text-indigo-950 xl:gap-2 xl:text-base 2xl:text-lg">
+            <img src="{{ asset('images/loa-logo.png') }}" alt="" class="size-10 rounded-full">
             Lyceum of Alabang
         </a>
 
@@ -64,7 +65,7 @@
             Menu
         </button>
 
-        <ul id="main-menu" data-menu class="hidden w-full flex-col gap-1 pt-3 xl:flex xl:w-auto xl:flex-row xl:items-center xl:pt-0">
+        <ul id="main-menu" data-menu class="hidden w-full flex-col gap-1 pt-3 xl:flex xl:w-auto xl:flex-row xl:items-center xl:gap-0 xl:pt-0">
             <li>
                 <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif
                     class="{{ $buttonBase }} {{ request()->routeIs('home') ? $active : $inactive }}">Home</a>
