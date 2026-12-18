@@ -16,54 +16,51 @@
 @section('title', $program['name'] . ' - Lyceum of Alabang')
 
 @section('content')
-    <x-page-header module="Academics" :title="$program['name']" :intro="$program['department'] . ' · ' . $program['duration']" />
+    <x-academics.department :title="$program['name']" :intro="$program['department'] . ' · ' . $program['duration']" :cta="false">
+        <div class="grid gap-12 lg:grid-cols-[1fr_20rem]">
+            <div class="min-w-0 space-y-14">
+                <x-academics.section id="overview" title="Overview">
+                    <p class="max-w-3xl text-lg leading-relaxed text-slate-800">{{ $program['overview'] }}</p>
+                </x-academics.section>
 
-    <section class="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:py-16 lg:grid-cols-[1fr_20rem]">
-        <div class="space-y-12">
-            <div>
-                <x-section-title title="Overview" />
-                <p class="mt-4 leading-relaxed text-slate-700">{{ $program['overview'] }}</p>
+                <x-academics.section id="outcomes" title="What you will learn">
+                    <ul class="max-w-3xl space-y-4">
+                        @foreach ($program['outcomes'] as $outcome)
+                            <li class="flex gap-4 text-lg text-slate-800"><span class="mt-[0.7em] h-[3px] w-4 shrink-0 bg-amber-400" aria-hidden="true"></span>{{ $outcome }}</li>
+                        @endforeach
+                    </ul>
+                </x-academics.section>
+
+                <x-academics.section id="curriculum" title="Curriculum">
+                    <div class="divide-y divide-slate-200 border-y border-slate-200 bg-white">
+                        @foreach ($program['years'] as $year)
+                            <details class="group" @if ($loop->first) open @endif>
+                                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-indigo-950 transition-colors hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-indigo-700 [&::-webkit-details-marker]:hidden">
+                                    {{ $year }}
+                                    <svg class="size-4 shrink-0 text-amber-700 transition-transform group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                </summary>
+                                <p class="px-5 pb-5 text-slate-600">List the subjects for the {{ strtolower($year) }} here.</p>
+                            </details>
+                        @endforeach
+                    </div>
+                </x-academics.section>
             </div>
 
-            <div>
-                <x-section-title title="What you will learn" />
-                <ul class="mt-4 space-y-2">
-                    @foreach ($program['outcomes'] as $outcome)
-                        <li class="flex gap-3 text-slate-700"><span class="mt-2 size-2 shrink-0 rounded-full bg-amber-500"></span>{{ $outcome }}</li>
-                    @endforeach
-                </ul>
-            </div>
-
-            <div>
-                <x-section-title title="Curriculum" />
-                <div class="mt-4 space-y-3">
-                    @foreach ($program['years'] as $year)
-                        <details class="group rounded-xl border border-slate-200 bg-white" @if ($loop->first) open @endif>
-                            <summary class="cursor-pointer list-none px-5 py-4 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
-                                {{ $year }}
-                                <span class="float-right text-indigo-800 group-open:rotate-180" aria-hidden="true">&#9662;</span>
-                            </summary>
-                            <p class="px-5 pb-5 text-sm text-slate-600">List the subjects for the {{ strtolower($year) }} here.</p>
-                        </details>
-                    @endforeach
+            <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
+                <div class="border border-slate-200 border-t-[3px] border-t-amber-400 bg-white p-6">
+                    <h2 class="font-display text-2xl font-semibold text-indigo-950">Career Opportunities</h2>
+                    <ul class="mt-4 divide-y divide-slate-100 text-slate-700">
+                        @foreach ($program['careers'] as $career)
+                            <li class="py-2">{{ $career }}</li>
+                        @endforeach
+                    </ul>
                 </div>
-            </div>
+                <div class="bg-indigo-950 p-6 text-white">
+                    <p class="font-display text-2xl font-semibold">Interested in this program?</p>
+                    <a href="{{ route('admissions.procedures') }}" class="mt-5 block rounded-sm bg-amber-400 px-4 py-3 text-center font-semibold text-indigo-950 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">How to Enroll</a>
+                    <a href="{{ route('academics.college') }}" class="mt-3 block py-2 text-center text-sm text-indigo-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-white">Back to all programs</a>
+                </div>
+            </aside>
         </div>
-
-        <aside class="space-y-6 lg:sticky lg:top-6 lg:self-start">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="font-semibold text-slate-900">Career Opportunities</h2>
-                <ul class="mt-3 space-y-2 text-sm text-slate-600">
-                    @foreach ($program['careers'] as $career)
-                        <li>{{ $career }}</li>
-                    @endforeach
-                </ul>
-            </div>
-            <div class="rounded-2xl bg-indigo-950 p-6 text-white">
-                <p class="font-semibold">Interested in this program?</p>
-                <a href="{{ route('admissions.procedures') }}" class="mt-4 block rounded-md bg-amber-400 px-4 py-2 text-center font-semibold text-indigo-950 hover:bg-amber-300">How to Enroll</a>
-                <a href="{{ route('academics.college') }}" class="mt-3 block text-center text-sm text-indigo-200 hover:text-white hover:underline">Back to all programs</a>
-            </div>
-        </aside>
-    </section>
+    </x-academics.department>
 @endsection

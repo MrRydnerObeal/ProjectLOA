@@ -3,40 +3,42 @@
 @section('title', 'Tech-Voc - Lyceum of Alabang')
 
 @php
-    // TODO content: replace with the real tech-voc courses, their duration and certification.
-    $courses = [
-        ['name' => 'Course name', 'duration' => 'Duration', 'cert' => 'Certification'],
-        ['name' => 'Course name', 'duration' => 'Duration', 'cert' => 'Certification'],
-        ['name' => 'Course name', 'duration' => 'Duration', 'cert' => 'Certification'],
-        ['name' => 'Course name', 'duration' => 'Duration', 'cert' => 'Certification'],
+    // Page content. Keep the wording exactly as the department supplied it.
+    $vision = 'Lyceum of Alabang envisions becoming one of the nation’s leading educational institutions involved in the pursuit of the advancement of knowledge, skills and values for personal, community and national development and produce globally competitive, skilled and morally upright graduates.';
+
+    $mission = 'Lyceum of Alabang shall provide world-class education and training through competent personnel, high-end facilities, advance technology and equipment. accredited industry-based programs. It will provide a learning environment that develops practical skills and 21st century competencies and build strong partnerships with industry and community.';
+
+    $contacts = [
+        ['name' => 'MS. EVELLA M. ARIAS', 'role' => 'Administrator- Technology Department'],
+        ['name' => 'MS. ABIGAEL D. GUDA', 'role' => 'Registrar- Technology Department'],
+        ['name' => 'MR. MELVIN DELOS REYES', 'role' => 'AC Processing Officer'],
     ];
+
+    $social = [
+        'name' => 'TESDA Lyceum of Alabang',
+        'url' => 'https://www.facebook.com/profile.php?id=100083313312165',
+    ];
+
 @endphp
 
 @section('content')
-    <x-page-header module="Academics" title="Technical-Vocational" intro="Hands-on courses that prepare you for work." />
+    <x-academics.department title="TECHNICAL-VOCATIONAL EDUCATION DEPARTMENT" logo
+        :sections="['vision' => 'VISION', 'mission' => 'MISSION', 'contact' => 'CONTACT DETAILS', 'social' => 'SOCIAL MEDIA PAGE']">
 
-    <section class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table class="w-full text-left text-sm">
-                <thead class="bg-slate-50 text-slate-600">
-                    <tr>
-                        <th scope="col" class="px-6 py-3 font-semibold">Course</th>
-                        <th scope="col" class="px-6 py-3 font-semibold">Duration</th>
-                        <th scope="col" class="px-6 py-3 font-semibold">Certification</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @foreach ($courses as $course)
-                        <tr>
-                            <td class="px-6 py-4 font-medium text-slate-900">{{ $course['name'] }}</td>
-                            <td class="px-6 py-4 text-slate-600">{{ $course['duration'] }}</td>
-                            <td class="px-6 py-4 text-slate-600">{{ $course['cert'] }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+        <x-academics.section id="vision" title="VISION" icon="vision">
+            <x-academics.statement :text="$vision" />
+        </x-academics.section>
 
-        @include('pages.academics._apply-cta')
-    </section>
+        <x-academics.section id="mission" title="MISSION" icon="mission">
+            <x-academics.statement :text="$mission" />
+        </x-academics.section>
+
+        <x-academics.section id="contact" title="CONTACT DETAILS" icon="contact">
+            <x-academics.contacts :contacts="$contacts" tel="(02) 8856-9323 loc 148 | 146" />
+        </x-academics.section>
+
+        <x-academics.section id="social" title="SOCIAL MEDIA PAGE" icon="social">
+            <x-academics.social :name="$social['name']" :url="$social['url']" show-url />
+        </x-academics.section>
+    </x-academics.department>
 @endsection

@@ -9,4 +9,12 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Academics module headings (font loaded by <x-academics.hero>). */
+    --font-display: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+    --animate-academics-rise: academics-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    @keyframes academics-rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: none; }
+    }
 }

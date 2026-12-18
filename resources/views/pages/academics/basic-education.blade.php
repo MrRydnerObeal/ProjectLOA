@@ -12,15 +12,11 @@
 @endphp
 
 @section('content')
-    <x-page-header module="Academics" title="Basic Education" intro="Building strong foundations from the early years." />
-
-    <section class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+    <x-academics.department title="Basic Education" intro="Building strong foundations from the early years.">
         <div class="grid gap-6 md:grid-cols-3">
             @foreach ($levels as $level)
-                <x-info-card :eyebrow="$level['grades']" :title="$level['name']">{{ $level['text'] }}</x-info-card>
+                <x-academics.card :eyebrow="$level['grades']" :title="$level['name']" :level="2">{{ $level['text'] }}</x-academics.card>
             @endforeach
         </div>
-
-        @include('pages.academics._apply-cta')
-    </section>
+    </x-academics.department>
 @endsection

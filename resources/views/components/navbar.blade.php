@@ -9,26 +9,38 @@
             'about.data-privacy' => 'Data Privacy Statement',
             'about.board-of-trustees' => 'Board of Trustees',
         ],
-        'Administration' => [
-            'administration.chairman' => 'Chairman',
-            'administration.president' => 'President',
-            'administration.vice-president' => 'Vice President',
-            'administration.vp-finance' => 'VP for Finance',
-            'administration.vpaa' => 'VP for Academic Affairs',
-            'administration.offices' => 'Offices',
-        ],
-        'Academics' => [
-            'academics.basic-education' => 'Basic Education',
-            'academics.shs' => 'Senior High School',
-            'academics.tech-voc' => 'Tech-Voc',
-            'academics.college' => 'College',
-            'academics.departments' => 'Departments',
-        ],
         'Admissions' => [
             'admissions.offerings' => 'Program Offerings',
             'admissions.requirements' => 'Requirements and Procedure',
             'admissions.scholarships' => 'Scholarships and Grants',
             'admissions.test-results' => 'Test Results',
+        ],
+        // Academics renders as a two-column panel (see $academics below); these keys only drive the active state.
+        'Academics' => [
+            'academics.basic-education' => 'Basic Education',
+            'academics.shs' => 'Senior High School',
+            'academics.tech-voc' => 'Tech-Voc Education',
+            'academics.college' => 'College',
+            'academics.departments' => 'Colleges',
+            'academics.arts-and-sciences' => 'College of Arts and Sciences',
+            'academics.accountancy' => 'College of Accountancy',
+            'academics.business-administration' => 'College of Business Administration',
+            'academics.computer-studies' => 'College of Computer Studies',
+            'academics.customs-administration' => 'College of Customs Administration',
+            'academics.criminal-justice' => 'College of Criminal Justice',
+            'academics.education' => 'College of Education',
+            'academics.engineering' => 'College of Engineering',
+            'academics.real-estate-management' => 'College of Real Estate Management',
+            'academics.tourism-and-hospitality-management' => 'College of Tourism and Hospitality Management',
+            'academics.program' => 'Program',
+        ],
+        'Administration' => [
+            'administration.chairman' => 'Office of the Chairman',
+            'administration.president' => 'Office of the President',
+            'administration.vice-president' => 'Office of the Vice President',
+            'administration.vp-finance' => 'Office of the VP for Finance',
+            'administration.vpaa' => 'Office of the VP for Academic Affairs',
+            'administration.offices' => 'Offices',
         ],
         'Student Life' => [
             'student-life.publications' => 'Publications',
@@ -40,16 +52,53 @@
             'news.index' => 'News',
             'events.index' => 'Events',
         ],
-        'University Services' => [
-            'services.index' => 'All Services',
-            'services.consultation' => 'Consultation',
-        ],
     ];
+
+    // Colleges that have their own page (college name => route). The rest link to their section on the Departments page.
+    $collegePages = [
+        'College of Arts and Sciences' => 'academics.arts-and-sciences',
+        'College of Accountancy' => 'academics.accountancy',
+        'College of Business Administration' => 'academics.business-administration',
+        'College of Computer Studies' => 'academics.computer-studies',
+        'College of Customs Administration' => 'academics.customs-administration',
+        'College of Criminal Justice' => 'academics.criminal-justice',
+        'College of Education' => 'academics.education',
+        'College of Engineering' => 'academics.engineering',
+        'College of Real Estate Management' => 'academics.real-estate-management',
+        'College of Tourism and Hospitality Management' => 'academics.tourism-and-hospitality-management',
+    ];
+
+    // Academics panel. A null route means display only (not clickable).
+    $academics = [
+        'Educational Levels' => [
+            ['text' => 'Basic Education', 'route' => null],
+            ['text' => 'Senior High School', 'route' => 'academics.shs'],
+            ['text' => 'Tech-Voc Education', 'route' => 'academics.tech-voc'],
+        ],
+        'Colleges' => collect([
+            'College of Arts and Sciences',
+            'College of Accountancy',
+            'College of Business Administration',
+            'College of Computer Studies',
+            'College of Customs Administration',
+            'College of Criminal Justice',
+            'College of Education',
+            'College of Engineering',
+            'College of Real Estate Management',
+            'College of Tourism and Hospitality Management',
+        ])->map(fn ($college) => isset($collegePages[$college])
+            ? ['text' => $college, 'route' => $collegePages[$college]] // has its own page
+            : ['text' => $college, 'route' => 'academics.departments', 'anchor' => Str::slug($college)])->all(),
+    ];
+    $academicItem = 'flex items-start gap-2 rounded-md px-3 py-2 text-sm leading-snug text-slate-700';
 
     $buttonBase = 'flex w-full cursor-pointer items-center justify-between gap-1 rounded-md px-3 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors hover:bg-indigo-50 hover:text-indigo-900 focus-visible:outline-2 focus-visible:outline-indigo-700 xl:w-auto xl:px-2';
     $itemBase = 'block rounded-md px-3 py-2 text-sm transition-colors hover:bg-indigo-50 hover:text-indigo-900 focus-visible:outline-2 focus-visible:outline-indigo-700';
     $active = 'bg-indigo-50 text-indigo-900';
     $inactive = 'text-slate-700';
+
+    // Dropdown items shown as text only (not clickable).
+    $displayOnly = ['admissions.test-results'];
 @endphp
 
 <header class="relative z-40 border-b-4 border-amber-400 bg-white shadow-sm" data-navbar>
@@ -71,7 +120,8 @@
             </li>
 
             @foreach ($modules as $label => $links)
-                <li class="relative" data-dropdown>
+                {{-- Academics' wide panel is positioned against the <header> (xl:static here), so it opens below the header and stays on screen. --}}
+                <li class="relative {{ $label === 'Academics' ? 'xl:static' : '' }}" data-dropdown>
                     <button type="button" data-dropdown-toggle aria-expanded="false" aria-controls="menu-{{ $loop->index }}"
                         class="{{ $buttonBase }} {{ request()->routeIs(array_keys($links)) ? $active : $inactive }}">
                         {{ $label }}
@@ -80,12 +130,47 @@
                         </svg>
                     </button>
 
+                    @if ($label === 'Academics')
+                        {{-- The script toggles "hidden" on this wrapper, so the grid lives on the inner div. --}}
+                        <div id="menu-{{ $loop->index }}" data-dropdown-menu
+                            class="hidden py-1 pl-4 xl:absolute xl:top-[calc(100%+0.5rem)] xl:right-[max(1rem,calc((100%-90rem)/2+1rem))] xl:w-[46rem] xl:max-w-[calc(100%-2rem)] xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:rounded-sm xl:border xl:border-slate-200 xl:border-t-[3px] xl:border-t-amber-400 xl:bg-white xl:p-0 xl:shadow-[0_18px_40px_-16px_rgba(30,27,75,0.35)] xl:motion-safe:animate-[academics-rise_0.18s_ease-out_both]">
+                            <div class="grid grid-cols-1 divide-y divide-slate-200 md:grid-cols-2 md:divide-x md:divide-y-0">
+                                @foreach ($academics as $heading => $items)
+                                    <div class="py-3 md:px-3 xl:p-4">
+                                        <p class="px-3 pb-2 text-xs font-semibold tracking-[0.14em] text-amber-700 uppercase">{{ $heading }}</p>
+                                        <ul>
+                                            @foreach ($items as $item)
+                                                @php
+                                                    $arrow = '<svg class="mt-0.5 size-4 shrink-0 text-amber-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>';
+                                                    $isCurrent = $item['route'] && ! isset($item['anchor']) && request()->routeIs($item['route']);
+                                                @endphp
+                                                <li>
+                                                    @if ($item['route'])
+                                                        <a href="{{ route($item['route']) }}{{ isset($item['anchor']) ? '#' . $item['anchor'] : '' }}" @if ($isCurrent) aria-current="page" @endif
+                                                            class="{{ $academicItem }} transition-colors hover:bg-stone-100 hover:text-indigo-950 focus-visible:outline-2 focus-visible:outline-indigo-700 {{ $isCurrent ? 'bg-stone-100 font-medium text-indigo-950' : '' }}">
+                                                            {!! $arrow !!}<span>{{ $item['text'] }}</span>
+                                                        </a>
+                                                    @else
+                                                        <span class="{{ $academicItem }} cursor-default">{!! $arrow !!}<span>{{ $item['text'] }}</span></span>
+                                                    @endif
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @else
                     <ul id="menu-{{ $loop->index }}" data-dropdown-menu
                         class="hidden py-1 pl-4 xl:absolute xl:top-full xl:left-0 xl:mt-2 xl:min-w-56 xl:rounded-lg xl:border xl:border-slate-200 xl:bg-white xl:p-2 xl:shadow-lg">
                         @foreach ($links as $name => $text)
                             <li>
-                                <a href="{{ route($name) }}" @if (request()->routeIs($name)) aria-current="page" @endif
-                                    class="{{ $itemBase }} {{ request()->routeIs($name) ? $active : $inactive }}">{{ $text }}</a>
+                                @if (in_array($name, $displayOnly, true))
+                                    <span class="block rounded-md px-3 py-2 text-sm text-slate-700 cursor-default">{{ $text }}</span>
+                                @else
+                                    <a href="{{ route($name) }}" @if (request()->routeIs($name)) aria-current="page" @endif
+                                        class="{{ $itemBase }} {{ request()->routeIs($name) ? $active : $inactive }}">{{ $text }}</a>
+                                @endif
                             </li>
                         @endforeach
 
@@ -95,6 +180,7 @@
                             <li><a href="{{ route('login') }}" class="{{ $itemBase }} {{ $inactive }}">Employee Portal</a></li>
                         @endif
                     </ul>
+                    @endif
                 </li>
             @endforeach
 

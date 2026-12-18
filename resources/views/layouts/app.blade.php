@@ -9,6 +9,7 @@
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
     {{-- Skip the splash screen if it was already shown in this browser tab. --}}
     <script>try { if (sessionStorage.getItem('loa-splash-seen')) document.documentElement.classList.add('splash-seen'); } catch (e) {}</script>
+    @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">

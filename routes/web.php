@@ -29,6 +29,16 @@ Route::view('/academics/shs', 'pages.academics.shs')->name('academics.shs');
 Route::view('/academics/tech-voc', 'pages.academics.tech-voc')->name('academics.tech-voc');
 Route::view('/academics/college', 'pages.academics.college')->name('academics.college');
 Route::view('/academics/departments', 'pages.academics.departments')->name('academics.departments');
+Route::view('/academics/colleges/arts-and-sciences', 'pages.academics.colleges.arts-and-sciences')->name('academics.arts-and-sciences');
+Route::view('/academics/colleges/accountancy', 'pages.academics.colleges.accountancy')->name('academics.accountancy');
+Route::view('/academics/colleges/business-administration', 'pages.academics.colleges.business-administration')->name('academics.business-administration');
+Route::view('/academics/colleges/computer-studies', 'pages.academics.colleges.computer-studies')->name('academics.computer-studies');
+Route::view('/academics/colleges/customs-administration', 'pages.academics.colleges.customs-administration')->name('academics.customs-administration');
+Route::view('/academics/colleges/criminal-justice', 'pages.academics.colleges.criminal-justice')->name('academics.criminal-justice');
+Route::view('/academics/colleges/education', 'pages.academics.colleges.education')->name('academics.education');
+Route::view('/academics/colleges/engineering', 'pages.academics.colleges.engineering')->name('academics.engineering');
+Route::view('/academics/colleges/real-estate-management', 'pages.academics.colleges.real-estate-management')->name('academics.real-estate-management');
+Route::view('/academics/colleges/tourism-and-hospitality-management', 'pages.academics.colleges.tourism-and-hospitality-management')->name('academics.tourism-and-hospitality-management');
 
 // Admissions
 Route::view('/admissions/offerings', 'pages.admissions.offerings')->name('admissions.offerings');
