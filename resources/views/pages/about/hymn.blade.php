@@ -1,22 +1,47 @@
-@extends('layouts.app')
+@extends('layouts.about')
 
-@section('title', 'The Hymn - Lyceum of Alabang')
+@php
+    // TODO content: paste the official lyrics. One string per line; each block is one stanza.
+    $stanzaOne = ['We are proud of you Alma Mater', 'Lyceum of Alabang', 'Bearer of knowledge and goodness of love', 'that we can share with our countrymen'];
+    $refrain = ['Lyceum of Alabang', 'The name we will remember', 'We’re raising your banner on high', 'For better life and noble one.'];
+    $stanzaTwo = ['Let us sing the song of God’s glory', 'With all our dignity', 'Sharing moment with everyone', 'And make believe the joyful one.', 'Repeat Refrain', 'For better life and noble one. (2x)'];
 
-@section('content')
-    <x-page-header module="About Us" title="The Hymn" intro="The official hymn of Lyceum of Alabang." />
+    $videoId = 'NTdfRhXOukM';
+    $videoTitle = 'Lyceum of Alabang Hymn with Vocal Guide and Lyrics';
+@endphp
 
-    <section class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-        <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-12">
-            <p class="text-sm font-semibold uppercase tracking-wider text-amber-700">Lyceum of Alabang Hymn</p>
+@section('about-content')
+    <article class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-10">
+        <h2 class="text-2xl font-bold tracking-[0.2em] text-indigo-950 sm:text-3xl">LYCEUM HYMN</h2>
+        <p class="mt-2 text-sm italic text-slate-600">Lyrics and Composition by Dr. Adelito T. Ancheta</p>
+        <div class="mx-auto mt-4 h-1 w-12 rounded-full bg-amber-400"></div>
 
-            {{-- TODO content: paste the hymn lyrics, one <p> per stanza, lines split with <br>. --}}
-            <div class="mt-8 space-y-8 text-lg leading-loose text-slate-800">
-                <p>First line of the first stanza<br>Second line<br>Third line<br>Fourth line</p>
-                <p class="font-semibold text-indigo-950">Chorus line one<br>Chorus line two<br>Chorus line three<br>Chorus line four</p>
-                <p>First line of the second stanza<br>Second line<br>Third line<br>Fourth line</p>
-            </div>
+        <div class="mt-8 space-y-8 text-base leading-loose text-slate-800 sm:text-lg">
+            <section>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700">I</h3>
+                <p class="mt-2">{!! implode('<br>', array_map('e', $stanzaOne)) !!}</p>
+            </section>
 
-            <p class="mt-10 text-sm text-slate-500">Words by: Name &middot; Music by: Name</p>
+            <section class="rounded-xl bg-indigo-50 px-4 py-5">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700">Refrain</h3>
+                <p class="mt-2 font-semibold text-indigo-950">{!! implode('<br>', array_map('e', $refrain)) !!}</p>
+            </section>
+
+            <section>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700">II</h3>
+                <p class="mt-2">{!! implode('<br>', array_map('e', $stanzaTwo)) !!}</p>
+            </section>
+
+        </div>
+    </article>
+
+    <section class="mt-6" aria-labelledby="hymn-video-title">
+        <h2 id="hymn-video-title" class="text-lg font-bold text-indigo-950">{{ $videoTitle }}</h2>
+        <div class="mt-3 aspect-video w-full overflow-hidden rounded-2xl bg-indigo-950 shadow-sm">
+            <iframe class="size-full" src="https://www.youtube.com/embed/{{ $videoId }}?start=3" title="{{ $videoTitle }}"
+                loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
         </div>
     </section>
 @endsection

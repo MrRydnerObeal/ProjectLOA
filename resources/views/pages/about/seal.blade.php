@@ -1,32 +1,31 @@
-@extends('layouts.app')
-
-@section('title', 'The Seal - Lyceum of Alabang')
+@extends('layouts.about')
 
 @php
-    // The four symbols on the seal. TODO content: write what each one means.
-    $symbols = [
-        ['name' => 'The People', 'text' => 'Explain what the group of people stands for.'],
-        ['name' => 'The Torch and Book', 'text' => 'Explain what the torch and open book stand for.'],
-        ['name' => 'The Buildings', 'text' => 'Explain what the buildings stand for.'],
-        ['name' => 'The Gear and Lightning', 'text' => 'Explain what the gear and lightning bolt stand for.'],
-        ['name' => 'The Laurel Leaves', 'text' => 'Explain what the laurel leaves stand for.'],
-        ['name' => '2003', 'text' => 'The year the school was founded.'],
+    // Path inside public/. Swap for a dedicated seal image (e.g. 'images/loa-seal.png') when one is available.
+    $sealImage = 'images/loa-logo.png';
+
+    $elements = [
+        ['name' => 'ATOM', 'text' => 'represents the sciences as a vital tool for development;'],
+        ['name' => 'GEAR and LIGHTNING', 'text' => 'for power;'],
+        ['name' => 'OPEN BOOK with TORCH', 'text' => 'in the center represents the original purpose of guided education.'],
+        ['name' => 'pair of Laurels', 'text' => 'around the shield, bearing the name of the school, signifying distinction of honor.'],
+        ['name' => 'PARENT with THREE CHILDREN', 'text' => 'portrays Lyceum of Alabang as a family-centered school.'],
     ];
 @endphp
 
-@section('content')
-    <x-page-header module="About Us" title="The Seal" intro="The meaning behind the Lyceum of Alabang seal." />
+@section('about-content')
+    <article class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-10">
+        <img src="{{ asset($sealImage) }}" alt="The Lyceum of Alabang seal: a gold and green shield marked 2003, framed by laurel wreaths"
+            class="mx-auto w-56 max-w-full rounded-full shadow-xl ring-4 ring-amber-400 sm:w-72">
 
-    <section class="mx-auto grid max-w-6xl items-start gap-12 px-4 py-12 sm:py-16 lg:grid-cols-[22rem_1fr]">
-        <img src="{{ asset('images/loa-logo.png') }}" alt="The Lyceum of Alabang seal" class="mx-auto w-full max-w-sm rounded-full shadow-xl">
+        <h2 class="mt-8 text-2xl font-bold tracking-tight text-indigo-950">The Lyceum of Alabang Seal</h2>
+        <div class="mx-auto mt-3 h-1 w-12 rounded-full bg-amber-400"></div>
 
-        <dl class="grid gap-4 sm:grid-cols-2">
-            @foreach ($symbols as $symbol)
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <dt class="font-semibold text-indigo-950">{{ $symbol['name'] }}</dt>
-                    <dd class="mt-2 text-sm text-slate-600">{{ $symbol['text'] }}</dd>
-                </div>
+        <p class="mx-auto mt-6 max-w-2xl leading-relaxed text-slate-700">
+            The Lyceum of Alabang logo exemplifies the institutional view of education. The shield serves as a hold statement of the role that Lyceum of Alabang has chosen, both as guardian and champion of the highest ideals of education. The face of the shield bears the following:
+            @foreach ($elements as $element)
+                The <strong class="text-indigo-950">{{ $element['name'] }}</strong> {{ $element['text'] }}
             @endforeach
-        </dl>
-    </section>
+        </p>
+    </article>
 @endsection

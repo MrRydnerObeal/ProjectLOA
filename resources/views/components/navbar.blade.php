@@ -2,11 +2,11 @@
     // Header buttons. Each link is 'route name' => 'button text'; routes live in routes/web.php.
     $modules = [
         'About Us' => [
-            'about.philosophy' => 'Philosophy',
-            'about.background' => 'Background',
-            'about.seal' => 'The Seal',
-            'about.hymn' => 'The Hymn',
-            'about.data-privacy' => 'Data Privacy',
+            'about.philosophy' => 'Educational Philosophy',
+            'about.background' => 'Institutional Background',
+            'about.seal' => 'LOA Seal',
+            'about.hymn' => 'Lyceum Hymn',
+            'about.data-privacy' => 'Data Privacy Statement',
             'about.board-of-trustees' => 'Board of Trustees',
         ],
         'Administration' => [
@@ -25,10 +25,9 @@
             'academics.departments' => 'Departments',
         ],
         'Admissions' => [
-            'admissions.offerings' => 'Offerings',
-            'admissions.requirements' => 'Requirements',
-            'admissions.procedures' => 'Procedures',
-            'admissions.scholarships' => 'Scholarships',
+            'admissions.offerings' => 'Program Offerings',
+            'admissions.requirements' => 'Requirements and Procedure',
+            'admissions.scholarships' => 'Scholarships and Grants',
             'admissions.test-results' => 'Test Results',
         ],
         'Student Life' => [

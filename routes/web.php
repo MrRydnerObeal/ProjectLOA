@@ -33,7 +33,8 @@ Route::view('/academics/departments', 'pages.academics.departments')->name('acad
 // Admissions
 Route::view('/admissions/offerings', 'pages.admissions.offerings')->name('admissions.offerings');
 Route::view('/admissions/requirements', 'pages.admissions.requirements')->name('admissions.requirements');
-Route::view('/admissions/procedures', 'pages.admissions.procedures')->name('admissions.procedures');
+// Procedures now live on the Requirements page; the old URL and route name still work.
+Route::redirect('/admissions/procedures', '/admissions/requirements#admission-procedure')->name('admissions.procedures');
 Route::view('/admissions/scholarships', 'pages.admissions.scholarships')->name('admissions.scholarships');
 Route::view('/admissions/test-results', 'pages.admissions.test-results')->name('admissions.test-results');
 
