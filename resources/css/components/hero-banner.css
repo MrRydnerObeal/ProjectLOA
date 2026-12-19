@@ -1,0 +1,229 @@
+/*
+ * Lyceum of Alabang — Cinematic Scroll-Driven Hero Banner & Immersive Video Mode
+ *
+ * Uses compositor-only properties (transform, clip-path, opacity) to guarantee
+ * zero layout shift (CLS = 0) while expanding toward the top of the page,
+ * entering distraction-free immersive mode on scroll idle, and shrinking
+ * smoothly as the visitor scrolls down.
+ */
+
+html {
+    scroll-padding-top: 5rem;
+}
+
+.hero-banner {
+    --hero-nav-height: 4.75rem;
+    --hero-bottom-bleed: 7rem;
+    --hero-inset-x: 0.75rem;
+    --hero-inset-y: 0.75rem;
+    --hero-inset-bottom: 3rem;
+    --hero-radius: 1rem;
+    --hero-progress: 0;
+    overflow-x: clip;
+}
+
+@media (min-width: 640px) {
+    .hero-banner {
+        --hero-inset-x: 1.5rem;
+        --hero-inset-y: 1rem;
+        --hero-inset-bottom: 3.25rem;
+        --hero-radius: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-banner {
+        --hero-inset-x: clamp(1.75rem, 4.5vw, 4.75rem);
+        --hero-inset-y: 1.25rem;
+        --hero-inset-bottom: 3.5rem;
+        --hero-radius: 1.5rem;
+    }
+}
+
+/*
+ * Outer media frame extends behind the sticky navbar and bottom edge so
+ * transitioning into immersive mode reveals full 100vw x 100dvh video
+ * without changing element positioning or causing layout shift.
+ */
+.hero-media-frame {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(-1 * var(--hero-nav-height));
+    bottom: calc(-1 * var(--hero-bottom-bleed));
+    z-index: -10;
+    clip-path: inset(var(--hero-nav-height) 0px var(--hero-bottom-bleed) 0px round 0px);
+    transform: scale(1);
+    transform-origin: center center;
+    transition:
+        clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-media-stage {
+    clip-path: inset(0px 0px 0px 0px round 0px);
+    transform-origin: center center;
+}
+
+.hero-media-asset {
+    transform: scale(1);
+    transform-origin: center center;
+}
+
+.hero-media-video.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero-scrim,
+.hero-content,
+.hero-controls-bar {
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header[data-navbar] {
+    transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /*
+     * Native CSS Scroll-Driven Animations (Chrome 115+, Edge 115+, Safari 26+, Firefox 159+).
+     * A 40px top deadzone keeps the top hero state seamlessly expanded before shrinking.
+     * animation-timeline and animation-range are declared after the animation shorthand.
+     */
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+        .hero-media-stage {
+            animation: hero-stage-scroll auto cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-timeline: scroll(block root);
+            animation-range: 40px 420px;
+        }
+
+        .hero-media-asset {
+            animation: hero-asset-zoom auto cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-timeline: scroll(block root);
+            animation-range: 40px 420px;
+        }
+
+        .hero-content {
+            animation: hero-content-drift auto cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-timeline: scroll(block root);
+            animation-range: 40px 420px;
+        }
+
+        .hero-scroll-cue {
+            animation: hero-cue-fade auto ease-out both;
+            animation-timeline: scroll(block root);
+            animation-range: 0px 140px;
+        }
+    }
+
+    /*
+     * Fallback for browsers without full scroll-driven animation support:
+     * hero-banner.js sets [data-hero-fallback] and drives --hero-progress (0..1)
+     * via requestAnimationFrame.
+     */
+    .hero-banner[data-hero-fallback] .hero-media-stage {
+        clip-path: inset(
+            calc(var(--hero-progress) * (var(--hero-nav-height) + var(--hero-inset-y)))
+            calc(var(--hero-progress) * var(--hero-inset-x))
+            calc(var(--hero-progress) * (var(--hero-bottom-bleed) + var(--hero-inset-bottom)))
+            calc(var(--hero-progress) * var(--hero-inset-x))
+            round calc(var(--hero-progress) * var(--hero-radius))
+        );
+    }
+
+    .hero-banner[data-hero-fallback] .hero-media-asset {
+        transform: scale(calc(1.08 - (var(--hero-progress) * 0.08)));
+    }
+
+    .hero-banner[data-hero-fallback] .hero-content {
+        transform: translate3d(0, calc(var(--hero-progress) * -14px), 0);
+    }
+
+    .hero-banner[data-hero-fallback] .hero-scroll-cue {
+        opacity: calc(1 - min(1, var(--hero-progress) * 2.5));
+    }
+
+    /*
+     * Immersive Video Mode (activated when scrolling stops near the top of the homepage):
+     * Fades out navigation, logo, hero headings, tagline, and buttons so the
+     * campus background video occupies the entire screen distraction-free.
+     */
+    html.is-hero-immersive header[data-navbar] {
+        opacity: 0;
+        transform: translate3d(0, -100%, 0);
+        pointer-events: none;
+    }
+
+    html.is-hero-immersive .hero-banner {
+        z-index: 30;
+    }
+
+    html.is-hero-immersive .hero-media-frame {
+        clip-path: inset(0px 0px 0px 0px round 0px);
+        transform: scale(1.02);
+    }
+
+    html.is-hero-immersive .hero-scrim {
+        opacity: 0;
+    }
+
+    html.is-hero-immersive .hero-content {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0) scale(0.985);
+        pointer-events: none;
+    }
+
+    html.is-hero-immersive .hero-controls-bar {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@keyframes hero-stage-scroll {
+    from {
+        clip-path: inset(0px 0px 0px 0px round 0px);
+    }
+    to {
+        clip-path: inset(
+            calc(var(--hero-nav-height) + var(--hero-inset-y))
+            var(--hero-inset-x)
+            calc(var(--hero-bottom-bleed) + var(--hero-inset-bottom))
+            var(--hero-inset-x)
+            round var(--hero-radius)
+        );
+    }
+}
+
+@keyframes hero-asset-zoom {
+    from {
+        transform: scale(1.08);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes hero-content-drift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(0, -14px, 0);
+    }
+}
+
+@keyframes hero-cue-fade {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate3d(0, 6px, 0);
+    }
+}

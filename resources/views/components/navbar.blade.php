@@ -101,7 +101,7 @@
     $displayOnly = ['admissions.test-results'];
 @endphp
 
-<header class="relative z-40 border-b-4 border-amber-400 bg-white shadow-sm" data-navbar>
+<header class="sticky top-0 z-40 border-b-4 border-amber-400 bg-white/95 shadow-sm backdrop-blur-xs" data-navbar>
     <nav class="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-4 px-4 py-3" aria-label="Main navigation">
         <a href="{{ route('home') }}" class="flex items-center gap-3 text-lg font-bold tracking-tight whitespace-nowrap text-indigo-950 xl:gap-2 xl:text-base 2xl:text-lg">
             <img src="{{ asset('images/loa-logo.png') }}" alt="" class="size-10 rounded-full">

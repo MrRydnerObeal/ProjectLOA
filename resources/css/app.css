@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 @import './components/splash.css';
+@import './components/hero-banner.css';
+@import './components/carousel.css';
+@import './components/section-reveal.css';
+@import './components/campus-gallery.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

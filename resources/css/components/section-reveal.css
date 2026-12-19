@@ -1,0 +1,26 @@
+/*
+ * Subtle viewport-entry fade-in for homepage sections.
+ * Progressive enhancement using CSS View Timelines; respects reduced motion
+ * and defaults to static full visibility in unsupported browsers.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .section-reveal {
+            animation: section-fade-up auto cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-timeline: view(block);
+            animation-range: entry 0% entry 40%;
+        }
+    }
+}
+
+@keyframes section-fade-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
