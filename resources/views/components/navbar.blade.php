@@ -1,4 +1,7 @@
 @php
+    // Admin and Offices panel, one list per column. Office names and their pages live in resources/data/admin-offices.php.
+    $adminOffices = require resource_path('data/admin-offices.php');
+
     // Header buttons. Each link is 'route name' => 'button text'; routes live in routes/web.php.
     $modules = [
         'About Us' => [
@@ -34,14 +37,8 @@
             'academics.tourism-and-hospitality-management' => 'College of Tourism and Hospitality Management',
             'academics.program' => 'Program',
         ],
-        'Administration' => [
-            'administration.chairman' => 'Office of the Chairman',
-            'administration.president' => 'Office of the President',
-            'administration.vice-president' => 'Office of the Vice President',
-            'administration.vp-finance' => 'Office of the VP for Finance',
-            'administration.vpaa' => 'Office of the VP for Academic Affairs',
-            'administration.offices' => 'Offices',
-        ],
+        // Admin and Offices renders as a two-column panel (see $adminOffices below); these keys only drive the active state.
+        'Admin and Offices' => array_flip([...array_values($adminOffices['Administration']), ...array_values($adminOffices['Offices']), 'administration.offices']),
         'Student Life' => [
             'student-life.publications' => 'Publications',
             'student-life.organizations' => 'Organizations',
@@ -120,8 +117,8 @@
             </li>
 
             @foreach ($modules as $label => $links)
-                {{-- Academics' wide panel is positioned against the <header> (xl:static here), so it opens below the header and stays on screen. --}}
-                <li class="relative {{ $label === 'Academics' ? 'xl:static' : '' }}" data-dropdown>
+                {{-- The wide Academics and Admin and Offices panels are positioned against the <header> (xl:static here), so they open below the header and stay on screen. --}}
+                <li class="relative {{ in_array($label, ['Academics', 'Admin and Offices'], true) ? 'xl:static' : '' }}" data-dropdown>
                     <button type="button" data-dropdown-toggle aria-expanded="false" aria-controls="menu-{{ $loop->index }}"
                         class="{{ $buttonBase }} {{ request()->routeIs(array_keys($links)) ? $active : $inactive }}">
                         {{ $label }}
@@ -157,6 +154,27 @@
                                             @endforeach
                                         </ul>
                                     </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @elseif ($label === 'Admin and Offices')
+                        {{-- Below xl the list scrolls inside the menu: the header is sticky, so a taller list would run off the screen. --}}
+                        <div id="menu-{{ $loop->index }}" data-dropdown-menu
+                            class="hidden max-h-[max(12rem,calc(100dvh-26rem))] overflow-y-auto overscroll-contain py-1 pl-4 xl:absolute xl:top-[calc(100%+0.5rem)] xl:right-[max(1rem,calc((100%-90rem)/2+1rem))] xl:w-[46rem] xl:max-w-[calc(100%-2rem)] xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:rounded-sm xl:border xl:border-slate-200 xl:border-t-[3px] xl:border-t-amber-400 xl:bg-white xl:p-0 xl:shadow-[0_18px_40px_-16px_rgba(30,27,75,0.35)] xl:motion-safe:animate-[academics-rise_0.18s_ease-out_both]">
+                            <div class="grid grid-cols-1 md:grid-cols-2 md:divide-x md:divide-dotted md:divide-slate-300 xl:py-4">
+                                @foreach ($adminOffices as $column)
+                                    <ul class="md:px-3 xl:px-4">
+                                        @foreach ($column as $office => $route)
+                                            @php $isCurrent = request()->routeIs($route); @endphp
+                                            <li>
+                                                <a href="{{ route($route) }}" @if ($isCurrent) aria-current="page" @endif
+                                                    class="{{ $academicItem }} transition-colors hover:bg-stone-100 hover:text-indigo-950 focus-visible:outline-2 focus-visible:outline-indigo-700 {{ $isCurrent ? 'bg-stone-100 font-medium text-indigo-950' : '' }}">
+                                                    <svg class="mt-0.5 size-4 shrink-0 text-amber-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                                    <span>{{ $office }}</span>
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
                                 @endforeach
                             </div>
                         </div>

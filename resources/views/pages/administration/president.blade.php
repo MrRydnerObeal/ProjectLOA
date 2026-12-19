@@ -3,7 +3,7 @@
 @section('title', 'President - Lyceum of Alabang')
 
 @section('content')
-    <x-page-header module="Administration" title="President" intro="A message from the President of Lyceum of Alabang." />
+    <x-administration.hero title="President" intro="A message from the President of Lyceum of Alabang." />
 
     {{-- TODO content: add name="..." and photo="{{ asset('images/...') }}" and write the real message. --}}
     <x-officer-profile position="President">

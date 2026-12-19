@@ -15,13 +15,27 @@ Route::view('/about/hymn', 'pages.about.hymn')->name('about.hymn');
 Route::view('/about/data-privacy', 'pages.about.data-privacy')->name('about.data-privacy');
 Route::view('/about/board-of-trustees', 'pages.about.board-of-trustees')->name('about.board-of-trustees');
 
-// Administration
+// Admin and Offices
 Route::view('/administration/chairman', 'pages.administration.chairman')->name('administration.chairman');
 Route::view('/administration/president', 'pages.administration.president')->name('administration.president');
 Route::view('/administration/vice-president', 'pages.administration.vice-president')->name('administration.vice-president');
 Route::view('/administration/vp-finance', 'pages.administration.vp-finance')->name('administration.vp-finance');
 Route::view('/administration/vpaa', 'pages.administration.vpaa')->name('administration.vpaa');
 Route::view('/administration/offices', 'pages.administration.offices')->name('administration.offices');
+Route::view('/administration/vp-administration', 'pages.administration.vp-administration')->name('administration.vp-administration');
+Route::view('/administration/vp-planning-development', 'pages.administration.vp-planning-development')->name('administration.vp-planning-development');
+Route::view('/administration/vp-basic-education', 'pages.administration.vp-basic-education')->name('administration.vp-basic-education');
+Route::view('/administration/registrar', 'pages.administration.registrar')->name('administration.registrar');
+Route::view('/administration/student-affairs', 'pages.administration.student-affairs')->name('administration.student-affairs');
+Route::view('/administration/finance', 'pages.administration.finance')->name('administration.finance');
+Route::view('/administration/research-innovation-development', 'pages.administration.research-innovation-development')->name('administration.research-innovation-development');
+Route::view('/administration/library', 'pages.administration.library')->name('administration.library');
+Route::view('/administration/guidance-counseling', 'pages.administration.guidance-counseling')->name('administration.guidance-counseling');
+Route::view('/administration/career-placement', 'pages.administration.career-placement')->name('administration.career-placement');
+Route::view('/administration/medical-dental', 'pages.administration.medical-dental')->name('administration.medical-dental');
+Route::view('/administration/sports-cultural', 'pages.administration.sports-cultural')->name('administration.sports-cultural');
+Route::view('/administration/it-management', 'pages.administration.it-management')->name('administration.it-management');
+Route::view('/administration/physical-facilities', 'pages.administration.physical-facilities')->name('administration.physical-facilities');
 
 // Academics
 Route::view('/academics/basic-education', 'pages.academics.basic-education')->name('academics.basic-education');
