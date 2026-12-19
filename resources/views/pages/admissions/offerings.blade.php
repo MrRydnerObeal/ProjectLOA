@@ -2,28 +2,37 @@
 
 @php
     // Official program list. Wording is copied exactly from the school's website: do not edit it.
-    // A panel has either 'items' (one list) or 'groups' (a heading per college/centre, each with its own list).
+    // Panels use 'items', 'groups', or 'sections'; image labels mark where photos can be added later.
     // List items are strings, or ['label' => ..., 'children' => [...]] to nest; 'strong' => true bolds a group label.
     $panels = [
         [
             'title' => 'Basic Education',
             'open' => true,
-            'items' => [
-                'Complete Elementary Program: Kindergarten to Grade 6',
-                'Junior High School: Grade 7 to Grade 10',
-                ['label' => 'Senior High School: Grade 11 to Grade 12', 'children' => [
-                    ['label' => 'Academic Tracks:', 'strong' => true, 'children' => [
-                        'Science, Technology, Engineering, and Mathematics (STEM) Strand',
-                        'Accountancy, Business, and Management (ABM) Strand',
-                        'Humanities and Social Sciences (HUMMS) Strand',
-                        'General Academic Strand (GAS)',
-                    ]],
-                    ['label' => 'Technical-Vocational and Livelihood (TVL) Tracks:', 'strong' => true, 'children' => [
-                        'Information and Communication Technology (ICT) Strand',
-                        'Home Economics (HE) Strand',
-                        'Industrial Arts (IA) Strand',
-                    ]],
-                ]],
+            'sections' => [
+                [
+                    'label' => 'Complete Elementary Program: Kindergarten to Grade 6',
+                    'image' => 'Complete Elementary Program',
+                ],
+                [
+                    'label' => 'Junior High School: Grade 7 to Grade 10',
+                    'image' => 'Junior High School',
+                ],
+                [
+                    'label' => 'Senior High School: Grade 11 to Grade 12',
+                    'groups' => [
+                        'Academic Tracks:' => [
+                            ['label' => 'Science, Technology, Engineering, and Mathematics (STEM) Strand', 'image' => 'STEM Strand', 'logo' => 'STEM.png', 'route' => 'academics.shs'],
+                            ['label' => 'Accountancy, Business, and Management (ABM) Strand', 'image' => 'ABM Strand', 'logo' => 'ABM.png', 'route' => 'academics.shs'],
+                            ['label' => 'Humanities and Social Sciences (HUMMS) Strand', 'image' => 'HUMMS Strand', 'logo' => 'HUMSS.png', 'route' => 'academics.shs'],
+                            ['label' => 'General Academic Strand (GAS)', 'image' => 'GAS Strand', 'logo' => 'GAS.png', 'route' => 'academics.shs'],
+                        ],
+                        'Technical-Vocational and Livelihood (TVL) Tracks:' => [
+                            ['label' => 'Information and Communication Technology (ICT) Strand', 'image' => 'ICT Strand', 'logo' => 'ICT.png', 'route' => 'academics.shs'],
+                            ['label' => 'Home Economics (HE) Strand', 'image' => 'HE Strand', 'logo' => 'HE.png', 'route' => 'academics.shs'],
+                            ['label' => 'Industrial Arts (IA) Strand', 'image' => 'IA Strand', 'logo' => 'IA.png', 'route' => 'academics.shs'],
+                        ],
+                    ],
+                ],
             ],
         ],
         [
@@ -124,9 +133,39 @@
         ],
         [
             'title' => 'Extension Program',
+            'image' => 'Professional Teaching Certificate Program (PTCP)',
             'items' => [
                 'Professional Teaching Certificate Program (PTCP)',
             ],
+        ],
+    ];
+
+    $collegeLogos = [
+        'College of Arts and Sciences' => [
+            ['image' => 'CAS.jpeg', 'route' => 'academics.arts-and-sciences'],
+        ],
+        'College of Business Management Education' => [
+            ['image' => 'BSA.jpeg', 'route' => 'academics.accountancy'],
+            ['image' => 'BSCA.jpeg', 'route' => 'academics.customs-administration'],
+            ['image' => 'BSBA.jpeg', 'route' => 'academics.business-administration'],
+        ],
+        'College of Criminal Justice' => [
+            ['image' => 'CCJ.jpeg', 'route' => 'academics.criminal-justice'],
+        ],
+        'College of Computer Studies' => [
+            ['image' => 'CCS.jpeg', 'route' => 'academics.computer-studies'],
+        ],
+        'College of Education' => [
+            ['image' => 'EDUC.jpeg', 'route' => 'academics.education'],
+        ],
+        'College of Engineering' => [
+            ['image' => 'COE.jpeg', 'route' => 'academics.engineering'],
+        ],
+        'College of Real Estate Management' => [
+            ['image' => 'CREM.jpeg', 'route' => 'academics.real-estate-management'],
+        ],
+        'College of Tourism and Hospitality Management' => [
+            ['image' => 'CTHM.jpeg', 'route' => 'academics.tourism-and-hospitality-management'],
         ],
     ];
 @endphp
@@ -140,7 +179,7 @@
             ACADEMIC PROGRAMS
         </h2>
 
-        <div data-accordion class="mt-6 space-y-3">
+        <div data-accordion data-exclusive class="mt-6 space-y-3">
             @foreach ($panels as $panel)
                 @php $id = 'program-panel-' . $loop->index; @endphp
                 <div data-accordion-item @if ($panel['open'] ?? false) data-open @endif
@@ -150,7 +189,7 @@
                             aria-expanded="{{ ($panel['open'] ?? false) ? 'true' : 'false' }}"
                             class="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-700 group-data-open:bg-indigo-50 group-data-open:text-indigo-950">
                             {{ $panel['title'] }}
-                            <svg class="size-5 shrink-0 text-amber-600 transition-transform duration-300 group-data-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <svg class="size-5 shrink-0 text-amber-600 transition-transform duration-300 ease-in-out group-data-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="m6 8 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         </button>
@@ -161,7 +200,54 @@
                         class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out group-data-open:grid-rows-[1fr] motion-reduce:transition-none">
                         <div class="min-h-0 overflow-hidden">
                             <div class="border-t border-slate-100 px-5 py-5">
+                                @isset($panel['sections'])
+                                    <div class="grid gap-5 sm:grid-cols-2">
+                                        @foreach ($panel['sections'] as $section)
+                                            <section class="rounded-xl border border-slate-200 bg-slate-50 p-4 {{ isset($section['groups']) ? 'sm:col-span-2' : '' }}">
+                                                <h4 class="font-bold text-indigo-950">{{ $section['label'] }}</h4>
+
+                                                @if (isset($section['groups']))
+                                                    <div class="mt-4 grid gap-5">
+                                                        @foreach ($section['groups'] as $heading => $items)
+                                                            <section>
+                                                                <h5 class="border-b border-amber-200 pb-1.5 font-semibold text-indigo-950">{{ $heading }}</h5>
+                                                                <div class="mt-3 grid gap-4 sm:grid-cols-2">
+                                                                    @foreach ($items as $item)
+                                                                        @if (isset($item['logo']))
+                                                                            <a href="{{ route($item['route']) }}" class="program-logo-link block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700">
+                                                                                <div class="program-logo-box">
+                                                                                    <img src="{{ asset('images/admissions/programs/' . $item['logo']) }}" alt="{{ $item['label'] }}">
+                                                                                    <span class="program-logo-overlay">Learn more</span>
+                                                                                </div>
+                                                                                <p class="mt-3 px-3 pb-3 text-sm font-medium leading-relaxed text-slate-700">{{ $item['label'] }}</p>
+                                                                            </a>
+                                                                        @else
+                                                                            <article class="rounded-lg border border-slate-200 bg-white p-3">
+                                                                                <x-admissions.image-placeholder :label="$item['image']" />
+                                                                                <p class="mt-3 text-sm font-medium leading-relaxed text-slate-700">{{ $item['label'] }}</p>
+                                                                            </article>
+                                                                        @endif
+                                                                    @endforeach
+                                                                </div>
+                                                            </section>
+                                                        @endforeach
+                                                    </div>
+                                                @else
+                                                    <div class="mt-3">
+                                                        <x-admissions.image-placeholder :label="$section['image']" />
+                                                    </div>
+                                                @endif
+                                            </section>
+                                        @endforeach
+                                    </div>
+                                @endisset
+
                                 @isset($panel['items'])
+                                    @if (isset($panel['image']))
+                                        <div class="mb-5">
+                                            <x-admissions.image-placeholder :label="$panel['image']" />
+                                        </div>
+                                    @endif
                                     <x-nested-list :items="$panel['items']" />
                                 @endisset
 
@@ -171,6 +257,22 @@
                                             {{-- Long TESDA lists span both columns and split into two inside. --}}
                                             <section class="{{ count($items) > 8 ? 'md:col-span-2' : '' }}">
                                                 <h4 class="border-b border-amber-200 pb-1.5 font-bold text-indigo-950">{{ $heading }}</h4>
+                                                @if (isset($collegeLogos[$heading]))
+                                                    <div class="mt-3 grid gap-4 sm:grid-cols-2">
+                                                        @foreach ($collegeLogos[$heading] as $logo)
+                                                            <a href="{{ route($logo['route']) }}" class="program-logo-link block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700">
+                                                                <div class="program-logo-box">
+                                                                    <img src="{{ asset('images/admissions/programs/' . $logo['image']) }}" alt="{{ pathinfo($logo['image'], PATHINFO_FILENAME) }} logo">
+                                                                    <span class="program-logo-overlay">Learn more</span>
+                                                                </div>
+                                                            </a>
+                                                        @endforeach
+                                                    </div>
+                                                @else
+                                                    <div class="mt-3">
+                                                        <x-admissions.image-placeholder :label="rtrim($heading, ':')" />
+                                                    </div>
+                                                @endif
                                                 <x-nested-list :items="$items" class="mt-3 {{ count($items) > 8 ? 'sm:columns-2 sm:gap-8 [&>li]:break-inside-avoid' : '' }}" />
                                             </section>
                                         @endforeach

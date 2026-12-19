@@ -5,6 +5,126 @@
 @import './components/section-reveal.css';
 @import './components/campus-gallery.css';
 
+.program-logo-box {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 240px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.program-logo-box > img {
+    display: block;
+    flex: 0 0 100%;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 8px;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.program-logo-box:hover > img,
+.program-logo-link:focus-visible .program-logo-box > img {
+    transform: scale(1.05);
+}
+
+.program-logo-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(30 27 75 / 80%);
+    color: #fff;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.98);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.program-logo-box:hover .program-logo-overlay,
+.program-logo-link:focus-visible .program-logo-overlay {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.program-logo-placeholder {
+    border-style: dashed;
+    border-color: #a5b4fc;
+    background: linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .program-logo-box > img,
+    .program-logo-overlay {
+        transition: none;
+    }
+}
+
+.page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: #fff;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0s linear;
+}
+
+.page-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.page-loader__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #1e1b4b;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+}
+
+.page-loader__logo {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.page-loader__spinner {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 3px solid #e5e7eb;
+    border-top-color: #312e81;
+    border-radius: 50%;
+    animation: page-loader-spin 0.8s linear infinite;
+}
+
+@keyframes page-loader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';

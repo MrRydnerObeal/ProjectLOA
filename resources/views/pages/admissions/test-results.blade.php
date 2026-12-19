@@ -8,7 +8,7 @@
 @endphp
 
 @section('content')
-    <x-page-header module="Admissions" title="Test Results" intro="Check the result of your entrance exam." />
+    <x-academics.hero module="Admissions" title="Test Results" intro="Check the result of your entrance exam." uppercase />
 
     <section class="mx-auto max-w-xl px-4 py-12 sm:py-16">
         <form method="GET" action="{{ route('admissions.test-results') }}" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">

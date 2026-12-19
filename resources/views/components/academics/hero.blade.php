@@ -4,7 +4,7 @@
     intro  - optional line under the title
     logo   - show the university seal beside the title
 --}}
-@props(['title', 'intro' => null, 'logo' => false])
+@props(['title', 'intro' => null, 'logo' => false, 'module' => 'Academics', 'uppercase' => false])
 
 @once
     @push('head')
@@ -21,7 +21,7 @@
             <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <li><a href="{{ route('home') }}" class="underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Home</a></li>
                 <li aria-hidden="true" class="text-indigo-300/70">/</li>
-                <li>Academics</li>
+                <li>{{ $module }}</li>
             </ol>
         </nav>
 
@@ -31,7 +31,7 @@
                     class="size-20 shrink-0 rounded-full bg-white p-0.5 ring-1 ring-white/40 sm:size-28">
             @endif
             <div class="min-w-0">
-                <h1 class="font-display text-[2rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">{{ $title }}</h1>
+                <h1 class="font-display text-[2rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.5rem] {{ $uppercase ? 'uppercase' : '' }}">{{ $title }}</h1>
                 @if ($intro)
                     <p class="mt-4 max-w-2xl text-base text-indigo-100 sm:text-lg">{{ $intro }}</p>
                 @endif

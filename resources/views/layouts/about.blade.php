@@ -48,7 +48,11 @@
 @section('title', $pageTitle . ' - Lyceum of Alabang')
 
 @section('content')
-    <x-page-header :module="$module" :title="$pageTitle" :intro="$pageIntro" />
+    @if ($module === 'Admissions')
+        <x-academics.hero :module="$module" :title="$pageTitle" :intro="$pageIntro" uppercase />
+    @else
+        <x-page-header :module="$module" :title="$pageTitle" :intro="$pageIntro" />
+    @endif
 
     <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:py-14 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
         <div class="space-y-6 lg:col-start-1 lg:row-start-1">

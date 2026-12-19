@@ -13,6 +13,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+    @include('components.page-loader')
+
     @if (request()->routeIs('home'))
         @include('components.splash')
     @endif

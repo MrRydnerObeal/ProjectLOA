@@ -21,7 +21,15 @@ document.querySelectorAll('[data-accordion]').forEach((accordion) => {
     items.forEach((item) => {
         const trigger = item.querySelector('[data-accordion-trigger]');
         setOpen(item, item.hasAttribute('data-open'));
-        trigger.addEventListener('click', () => setOpen(item, !item.hasAttribute('data-open')));
+        trigger.addEventListener('click', () => {
+            const open = !item.hasAttribute('data-open');
+            if (open && accordion.hasAttribute('data-exclusive')) {
+                items.forEach((otherItem) => {
+                    if (otherItem !== item) setOpen(otherItem, false);
+                });
+            }
+            setOpen(item, open);
+        });
     });
 
     accordion.addEventListener('keydown', (event) => {
