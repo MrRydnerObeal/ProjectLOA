@@ -1,5 +1,7 @@
 import './bootstrap';
 import './components/navbar';
+import './components/cas-submenu';
+import './components/college-navigator';
 import './components/splash';
 import './components/accordion';
 import './components/hero-banner';

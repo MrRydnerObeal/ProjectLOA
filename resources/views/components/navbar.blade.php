@@ -25,6 +25,7 @@
             'academics.tech-voc' => 'Tech-Voc Education',
             'academics.college' => 'College',
             'academics.departments' => 'Colleges',
+            'academics.directory' => 'Colleges Directory',
             'academics.arts-and-sciences' => 'College of Arts and Sciences',
             'academics.accountancy' => 'College of Accountancy',
             'academics.business-administration' => 'College of Business Administration',
@@ -130,18 +131,19 @@
                     @if ($label === 'Academics')
                         {{-- The script toggles "hidden" on this wrapper, so the grid lives on the inner div. --}}
                         <div id="menu-{{ $loop->index }}" data-dropdown-menu
-                            class="hidden py-1 pl-4 xl:absolute xl:top-[calc(100%+0.5rem)] xl:right-[max(1rem,calc((100%-90rem)/2+1rem))] xl:w-[46rem] xl:max-w-[calc(100%-2rem)] xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:rounded-sm xl:border xl:border-slate-200 xl:border-t-[3px] xl:border-t-amber-400 xl:bg-white xl:p-0 xl:shadow-[0_18px_40px_-16px_rgba(30,27,75,0.35)] xl:motion-safe:animate-[academics-rise_0.18s_ease-out_both]">
-                            <div class="grid grid-cols-1 divide-y divide-slate-200 md:grid-cols-2 md:divide-x md:divide-y-0">
+                            class="group/academics hidden py-1 pl-4 xl:absolute xl:top-[calc(100%+0.5rem)] xl:right-[max(1rem,calc((100%-90rem)/2+1rem))] xl:w-[46rem] xl:data-cas-open:w-[62rem] xl:max-w-[calc(100%-2rem)] xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:rounded-sm xl:border xl:border-slate-200 xl:border-t-[3px] xl:border-t-amber-400 xl:bg-white xl:p-0 xl:shadow-[0_18px_40px_-16px_rgba(30,27,75,0.35)] xl:motion-safe:animate-[academics-rise_0.18s_ease-out_both]">
+                            <div class="grid grid-cols-1 divide-y divide-slate-200 md:grid-cols-2 md:divide-x md:divide-y-0 xl:group-data-cas-open/academics:grid-cols-[1fr_16rem_1fr]">
                                 @foreach ($academics as $heading => $items)
-                                    <div class="py-3 md:px-3 xl:p-4">
+                                    <div class="py-3 md:px-3 xl:p-4 {{ $loop->last ? 'xl:group-data-cas-open/academics:col-start-3 xl:group-data-cas-open/academics:shadow-[-1px_0_0_var(--color-slate-200)]' : '' }}">
                                         <p class="px-3 pb-2 text-xs font-semibold tracking-[0.14em] text-amber-700 uppercase">{{ $heading }}</p>
                                         <ul>
                                             @foreach ($items as $item)
                                                 @php
                                                     $arrow = '<svg class="mt-0.5 size-4 shrink-0 text-amber-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>';
                                                     $isCurrent = $item['route'] && ! isset($item['anchor']) && request()->routeIs($item['route']);
+                                                    $isCas = $item['route'] === 'academics.arts-and-sciences';
                                                 @endphp
-                                                <li>
+                                                <li @if ($isCas) class="relative" data-cas-item @endif>
                                                     @if ($item['route'])
                                                         <a href="{{ route($item['route']) }}{{ isset($item['anchor']) ? '#' . $item['anchor'] : '' }}" @if ($isCurrent) aria-current="page" @endif
                                                             class="{{ $academicItem }} transition-colors hover:bg-stone-100 hover:text-indigo-950 focus-visible:outline-2 focus-visible:outline-indigo-700 {{ $isCurrent ? 'bg-stone-100 font-medium text-indigo-950' : '' }}">
@@ -150,12 +152,20 @@
                                                     @else
                                                         <span class="{{ $academicItem }} cursor-default">{!! $arrow !!}<span>{{ $item['text'] }}</span></span>
                                                     @endif
+                                                    @if ($isCas)
+                                                        <x-cas-submenu :label="$item['text']" />
+                                                    @endif
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 @endforeach
                             </div>
+                            <a href="{{ route('academics.departments') }}" @if (request()->routeIs('academics.departments')) aria-current="page" @endif
+                                class="flex items-center justify-between gap-2 border-t border-slate-200 px-3 py-3 text-sm font-semibold text-indigo-950 transition-colors hover:bg-stone-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-700 md:px-6 xl:px-7">
+                                Colleges &amp; Departments
+                                <x-academics.icon name="arrow" class="size-4 shrink-0 text-amber-700" />
+                            </a>
                         </div>
                     @elseif ($label === 'Admin and Offices')
                         {{-- Below xl the list scrolls inside the menu: the header is sticky, so a taller list would run off the screen. --}}

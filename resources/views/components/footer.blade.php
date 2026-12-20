@@ -6,12 +6,12 @@
         ['text' => 'Private Education Assistance Committee (PEAC)', 'url' => 'https://peac.org.ph'],
     ];
 
-    // TODO: Gallery and Calendar of Activities have no pages yet, so they link to "#".
+    // TODO: Gallery has no page yet, so it links to "#".
     $otherLinks = [
         ['text' => 'Publications', 'route' => 'student-life.publications'],
         ['text' => 'Gallery'],
         ['text' => 'News and Events', 'route' => 'news.index'],
-        ['text' => 'Calendar of Activities'],
+        ['text' => 'Calendar of Activities', 'route' => 'events.index'],
     ];
 
     $heading = 'text-sm font-bold uppercase tracking-[0.12em] text-[#4672b0]';

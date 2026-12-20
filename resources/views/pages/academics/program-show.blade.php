@@ -1,7 +1,19 @@
 @extends('layouts.app')
 
-{{-- One college program. Reached from /academics/programs/{slug}; later AcademicController passes the real $program. --}}
+{{--
+    One college program, reached from /academics/programs/{slug}. A slug from resources/data/colleges/ shows that program
+    (see _program.blade.php); any other slug keeps the sample page below, used by the sample cards on the College page.
+--}}
 @php
+    $collegeSlug = null;
+    foreach (require resource_path('data/colleges.php') as $key => $item) {
+        foreach ($item['programs'] as $record) {
+            if ($record['slug'] === ($slug ?? null)) {
+                [$collegeSlug, $college, $program] = [$key, $item, $record];
+            }
+        }
+    }
+
     $program = $program ?? [
         'name' => (string) str($slug ?? 'program')->headline(),
         'department' => 'Department',
@@ -16,6 +28,9 @@
 @section('title', $program['name'] . ' - Lyceum of Alabang')
 
 @section('content')
+    @if ($collegeSlug)
+        @include('pages.academics._program')
+    @else
     <x-academics.department :title="$program['name']" :intro="$program['department'] . ' · ' . $program['duration']" :cta="false">
         <div class="grid gap-12 lg:grid-cols-[1fr_20rem]">
             <div class="min-w-0 space-y-14">
@@ -63,4 +78,5 @@
             </aside>
         </div>
     </x-academics.department>
+    @endif
 @endsection
