@@ -11,10 +11,30 @@ $contacts = [
     ['name' => 'MR. ANDRO PHILIP BANAG, MIT', 'role' => 'Program Coordinator, BSIT', 'email' => 'ap.banag.college@lyceumalabang.edu.ph'],
 ];
 
-// Two pages were supplied, with no links, so each is shown as text only.
+// CCS social destinations.
 $socials = [
     'College of Computer Studies – Lyceum of Alabang, Inc',
     'College of Computer Studies Official Group',
+];
+
+$social = [
+    'name' => $socials[0],
+    'url' => 'https://www.facebook.com/loa.ccs/',
+];
+
+$socialGroup = [
+    'name' => $socials[1],
+    'url' => 'https://www.facebook.com/groups/loacollegeofcomputerstudies/',
+];
+
+$media = [
+    'heroBackgroundImage' => 'images/splash-bg.jpg',
+    'bannerImage' => 'images/Academics/COLLEGE OF COMPUTER STUDIES PICTURES/CCS Banner.png',
+    'crestImage' => 'images/admissions/programs/CCS.jpeg',
+    'deanPortrait' => 'images/Academics/COLLEGE OF COMPUTER STUDIES PICTURES/Mr. Regie Ellana.png',
+    'uniformImage' => 'images/Academics/COLLEGE OF COMPUTER STUDIES PICTURES/CCS_Uniform.png',
+    'studentsCutoutImage' => 'images/Academics/COLLEGE OF COMPUTER STUDIES PICTURES/CCS_Uniform.png',
+    'shoesImage' => null, // Add the extracted shoes asset here when it is available.
 ];
 
 $peos = [
@@ -71,4 +91,4 @@ $programs = [
     ],
 ];
 
-return compact('vision', 'mission', 'contacts', 'socials', 'programs');
+return compact('vision', 'mission', 'contacts', 'socials', 'social', 'socialGroup', 'media', 'programs');

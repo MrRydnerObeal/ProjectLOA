@@ -28,7 +28,7 @@ $social = [
 $programs = [
     [
         'slug' => 'bs-psychology',
-        'name' => 'BACHELOR OF SCIENCE IN PYSCHOLOGY',
+        'name' => 'BACHELOR OF SCIENCE IN PSYCHOLOGY',
         'images' => [
             'emblem' => 'images/Academics/COLLEGE OF ARTS AND SCIENCES PICTURES/banner of College of Arts and Science.png',
             'students' => 'images/Academics/COLLEGE OF ARTS AND SCIENCES PICTURES/Official Faily Uniform Guide for PSychology.png',

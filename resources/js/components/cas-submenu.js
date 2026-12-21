@@ -1,5 +1,5 @@
 /**
- * Section links of the college items (Arts and Sciences, Accountancy) in the navbar's Academics panel
+ * Section links of the college items in the navbar's Academics panel
  * (markup: views/components/cas-submenu.blade.php). Opening and closing the panel itself stays in navbar.js.
  * Only one college's links are open at a time.
  */

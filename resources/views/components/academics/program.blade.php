@@ -1,6 +1,6 @@
 {{--
     One college program with its PEOs and PILOs.
-    program - ['name', 'peoIntro', 'peos' => [...], 'piloIntro', 'pilos' => [...], 'numbered' => true|false]
+    program - ['slug' (links to the program's own page), 'name', 'peoIntro', 'peos' => [...], 'piloIntro', 'pilos' => [...], 'numbered' => true|false]
               or, when a program has several lists (e.g. one PILO list per major):
               ['name', 'parts' => [['heading' => ..., 'intro' => ..., 'items' => [...]], ...], 'numbered' => ...]
     numbered - true prints "1)", "2)"... before each item (when the department's text is numbered);
@@ -20,7 +20,16 @@
 @endphp
 
 <article class="border border-slate-200 bg-white">
-    <h3 class="border-t-[3px] border-amber-400 px-5 pt-5 pb-4 font-display text-2xl font-semibold text-indigo-950 sm:px-8 sm:pt-6">{{ $program['name'] }}</h3>
+    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t-[3px] border-amber-400 px-5 pt-5 pb-4 sm:px-8 sm:pt-6">
+        <h3 class="font-display text-2xl font-semibold text-indigo-950">{{ $program['name'] }}</h3>
+        @if (! empty($program['slug']))
+            <a href="{{ route('academics.program', $program['slug']) }}" aria-label="View program page, {{ $program['name'] }}"
+                class="inline-flex items-center gap-2 py-1 text-sm font-semibold text-indigo-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700">
+                View program page
+                <x-academics.icon name="arrow" class="size-4 shrink-0" />
+            </a>
+        @endif
+    </div>
 
     {{-- Optional majors under the program name, shown only when the department lists them. --}}
     @if (! empty($program['majors']))

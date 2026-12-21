@@ -142,19 +142,19 @@
                                                     $arrow = '<svg class="mt-0.5 size-4 shrink-0 text-amber-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>';
                                                     $isCurrent = $item['route'] && ! isset($item['anchor']) && request()->routeIs($item['route']);
                                                     // Colleges whose page sections are listed beside them on hover.
-                                                    $hasSubmenu = in_array($item['route'], ['academics.arts-and-sciences', 'academics.accountancy'], true);
+                                                    $hasSubmenu = in_array($item['route'], $collegePages, true);
                                                 @endphp
                                                 <li @if ($hasSubmenu) class="relative" data-cas-item @endif>
                                                     @if ($item['route'])
                                                         <a href="{{ route($item['route']) }}{{ isset($item['anchor']) ? '#' . $item['anchor'] : '' }}" @if ($isCurrent) aria-current="page" @endif
-                                                            class="{{ $academicItem }} transition-colors hover:bg-stone-100 hover:text-indigo-950 focus-visible:outline-2 focus-visible:outline-indigo-700 {{ $isCurrent ? 'bg-stone-100 font-medium text-indigo-950' : '' }}">
+                                                            class="{{ $academicItem }} {{ $hasSubmenu ? 'pr-12' : '' }} transition-colors hover:bg-stone-100 hover:text-indigo-950 focus-visible:outline-2 focus-visible:outline-indigo-700 {{ $isCurrent ? 'bg-stone-100 font-medium text-indigo-950' : '' }}">
                                                             {!! $arrow !!}<span>{{ $item['text'] }}</span>
                                                         </a>
                                                     @else
                                                         <span class="{{ $academicItem }} cursor-default">{!! $arrow !!}<span>{{ $item['text'] }}</span></span>
                                                     @endif
                                                     @if ($hasSubmenu)
-                                                        <x-cas-submenu :label="$item['text']" :route="$item['route']" />
+                                                        <x-cas-submenu :label="$item['text']" :route="$item['route']" :align="match ($loop->index <=> intdiv($loop->count, 2)) { -1 => 'top', 0 => 'middle', 1 => 'bottom' }" />
                                                     @endif
                                                 </li>
                                             @endforeach
