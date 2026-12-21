@@ -11,9 +11,9 @@ $contacts = [
     ['name' => 'MR. CESAR V. RAMIREZ, CPA', 'role' => 'Program Chair, BSA', 'email' => 'cesar_bme@lyceumalabang.edu.ph'],
 ];
 
-// No link was supplied for this page, so it is shown as text only.
 $social = [
     'name' => 'JPIA – Lyceum of Alabang (Official)',
+    'url' => 'https://www.facebook.com/groups/1098073746880949/',
 ];
 
 $programs = [

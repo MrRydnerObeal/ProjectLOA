@@ -152,13 +152,7 @@
                 <section id="social" aria-labelledby="social-title" class="min-w-0 scroll-mt-6 lg:scroll-mt-16">
                     @include('pages.academics.colleges.arts-and-sciences._heading', ['id' => 'social', 'title' => $sections['social']])
                     <div class="mt-8">
-                        {{-- Same block as <x-academics.social>, with the Facebook icon. No link was supplied, so it is not clickable. --}}
-                        <div class="flex max-w-2xl items-center gap-4 border border-slate-200 bg-white p-4 sm:p-5">
-                            <span class="grid size-11 shrink-0 place-items-center rounded-sm bg-[#1877f2] text-white">
-                                <x-academics.icon name="facebook" class="size-6" />
-                            </span>
-                            <p class="min-w-0 flex-1 font-semibold text-indigo-950">{{ $social['name'] }}</p>
-                        </div>
+                        <x-academics.social :name="$social['name']" :url="$social['url']" />
                     </div>
                 </section>
             </div>
