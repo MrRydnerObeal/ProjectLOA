@@ -11,6 +11,8 @@
     ];
     $numbered = $program['numbered'] ?? true;
     $images = $program['images'] ?? [];
+    // The Accountancy logo is darker and its emblem file has a wide empty margin, so both are framed differently below.
+    $isAccountancy = $collegeSlug === 'accountancy';
 
     // File names may contain spaces.
     $image = fn (string $path) => asset(implode('/', array_map('rawurlencode', explode('/', $path))));
@@ -105,15 +107,19 @@
                 @if (! empty($images['students']))
                     <div class="relative isolate overflow-hidden border border-b-0 border-slate-200 bg-[#fbfaf5] px-6 pt-8">
                         @if (! empty($images['watermark']))
-                            <img src="{{ $image($images['watermark']) }}" alt="" class="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[115%] max-w-[22rem] -translate-x-1/2 -translate-y-1/2 opacity-30">
+                            <img src="{{ $image($images['watermark']) }}" alt="" class="pointer-events-none absolute top-1/2 left-1/2 -z-10 max-w-[22rem] -translate-x-1/2 -translate-y-1/2 {{ $isAccountancy ? 'w-[94%] opacity-[0.12]' : 'w-[115%] opacity-30' }}">
                         @endif
-                        <img src="{{ $image($images['students']) }}" alt="Two students in the official school uniform" class="mx-auto h-80 w-full object-contain object-bottom">
+                        <img src="{{ $image($images['students']) }}" alt="{{ $images['studentsAlt'] ?? 'Two students in the official school uniform' }}" class="mx-auto h-80 w-full object-contain object-bottom">
                     </div>
                 @endif
 
                 <div class="border border-t-[3px] border-slate-200 border-t-amber-400 bg-white p-6">
                     <div class="flex items-start gap-4">
-                        @if (! empty($images['emblem']))
+                        @if (! empty($images['emblem']) && $isAccountancy)
+                            <div class="relative aspect-[522/908] h-24 shrink-0 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_71.6%,50%_100%,0_71.6%)]">
+                                <img src="{{ $image($images['emblem']) }}" alt="" class="absolute top-[-12.9%] left-[-58.2%] h-auto w-[177.4%] max-w-none">
+                            </div>
+                        @elseif (! empty($images['emblem']))
                             <img src="{{ $image($images['emblem']) }}" alt="" class="h-24 w-auto shrink-0">
                         @endif
                         <div>

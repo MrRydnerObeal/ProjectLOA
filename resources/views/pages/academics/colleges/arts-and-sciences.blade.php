@@ -85,6 +85,8 @@
                 <img src="{{ asset($images . 'TRIDENT.png') }}" alt="" width="1024" height="1024"
                     class="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-auto w-full max-w-[40rem] -translate-x-1/2 -translate-y-1/2 opacity-15">
 
+                <h2 class="mb-7 text-sm font-semibold tracking-[0.14em] text-amber-700">DEPARTMENT VISION &amp; MISSION</h2>
+
                 @foreach (['vision' => $vision, 'mission' => $mission] as $id => $lines)
                     <section id="{{ $id }}" aria-labelledby="{{ $id }}-title" class="scroll-mt-6 lg:scroll-mt-16">
                         @include('pages.academics.colleges.arts-and-sciences._heading', ['id' => $id, 'title' => $sections[$id]])

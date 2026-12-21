@@ -141,9 +141,10 @@
                                                 @php
                                                     $arrow = '<svg class="mt-0.5 size-4 shrink-0 text-amber-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>';
                                                     $isCurrent = $item['route'] && ! isset($item['anchor']) && request()->routeIs($item['route']);
-                                                    $isCas = $item['route'] === 'academics.arts-and-sciences';
+                                                    // Colleges whose page sections are listed beside them on hover.
+                                                    $hasSubmenu = in_array($item['route'], ['academics.arts-and-sciences', 'academics.accountancy'], true);
                                                 @endphp
-                                                <li @if ($isCas) class="relative" data-cas-item @endif>
+                                                <li @if ($hasSubmenu) class="relative" data-cas-item @endif>
                                                     @if ($item['route'])
                                                         <a href="{{ route($item['route']) }}{{ isset($item['anchor']) ? '#' . $item['anchor'] : '' }}" @if ($isCurrent) aria-current="page" @endif
                                                             class="{{ $academicItem }} transition-colors hover:bg-stone-100 hover:text-indigo-950 focus-visible:outline-2 focus-visible:outline-indigo-700 {{ $isCurrent ? 'bg-stone-100 font-medium text-indigo-950' : '' }}">
@@ -152,8 +153,8 @@
                                                     @else
                                                         <span class="{{ $academicItem }} cursor-default">{!! $arrow !!}<span>{{ $item['text'] }}</span></span>
                                                     @endif
-                                                    @if ($isCas)
-                                                        <x-cas-submenu :label="$item['text']" />
+                                                    @if ($hasSubmenu)
+                                                        <x-cas-submenu :label="$item['text']" :route="$item['route']" />
                                                     @endif
                                                 </li>
                                             @endforeach

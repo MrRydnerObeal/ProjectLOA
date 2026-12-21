@@ -21,6 +21,12 @@ $programs = [
         'slug' => 'bs-accountancy',
         'name' => 'BACHELOR OF SCIENCE IN ACCOUNTANCY',
         'numbered' => false, // the supplied lists carry no numbers
+        'images' => [
+            'emblem' => 'images/Academics/COLLEGE OF ACCOUNTANCY PICTURES/BANNER of College of Accountancy.png',
+            'students' => 'images/Academics/COLLEGE OF ACCOUNTANCY PICTURES/PICTURE COLLEGE OF ACCOUNTANCY.png',
+            'studentsAlt' => 'Two Accountancy students in business attire',
+            'watermark' => 'images/Academics/COLLEGE OF ACCOUNTANCY PICTURES/COLLEGE OF ACCOUNTANCY LOGO.png',
+        ],
         'peoIntro' => 'Three to five years after graduation, the BS in Accountancy alumni shall:',
         'peos' => [
             'have career progression in their field of specialization;',

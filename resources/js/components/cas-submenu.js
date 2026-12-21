@@ -1,10 +1,11 @@
 /**
- * Section links of the College of Arts and Sciences item in the navbar's Academics panel
+ * Section links of the college items (Arts and Sciences, Accountancy) in the navbar's Academics panel
  * (markup: views/components/cas-submenu.blade.php). Opening and closing the panel itself stays in navbar.js.
+ * Only one college's links are open at a time.
  */
-const item = document.querySelector('[data-cas-item]');
+const submenus = [];
 
-if (item) {
+document.querySelectorAll('[data-cas-item]').forEach((item) => {
     const navbar = item.closest('[data-navbar]');
     const panel = item.closest('[data-dropdown-menu]');
     const link = item.querySelector('a');
@@ -26,12 +27,14 @@ if (item) {
     };
 
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const anotherIsOpen = () => submenus.some((other) => other.item !== item && other.isOpen());
 
     // reveal: on small screens, scroll the list so the expanded item is at the top.
     const setOpen = (open, reveal = true) => {
         clearTimeout(timer);
         timer = undefined;
         if (open === isOpen()) return;
+        if (open) submenus.forEach((other) => other.item !== item && other.setOpen(false));
         toggle.setAttribute('aria-expanded', String(open));
         list.classList.toggle('hidden', !open);
         panel.toggleAttribute('data-cas-open', open);
@@ -56,9 +59,12 @@ if (item) {
         timer = undefined;
     };
 
-    // Mouse: resting on the item opens the links; passing over it does not.
+    submenus.push({ item, isOpen, setOpen });
+
+    // Mouse: resting on the item opens the links; passing over it does not. While another college's links are open,
+    // the pointermove handler below decides when to switch (on small screens the arrow does, so nothing jumps).
     item.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse' && !isOpen()) setOpenSoon(true, 80);
+        if (event.pointerType === 'mouse' && !isOpen() && !anotherIsOpen()) setOpenSoon(true, 80);
     });
     item.addEventListener('pointerleave', (event) => {
         if (event.pointerType === 'mouse' && !isOpen()) cancel();
@@ -75,7 +81,14 @@ if (item) {
             return;
         }
         const headingToLinks = event.movementX < 0 && event.clientY <= list.getBoundingClientRect().bottom;
-        if (headingToLinks || !timer) setOpenSoon(false, 350);
+        if (!headingToLinks && timer) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            timer = undefined;
+            // Settled on another college: show its links if it has any, otherwise just close these.
+            const next = submenus.find((other) => other.item !== item && other.item.matches(':hover'));
+            next ? next.setOpen(true, false) : setOpen(false);
+        }, 350);
     });
 
     // A mouse click on the arrow comes right after hovering has opened the links, so that click must not close them.
@@ -118,4 +131,4 @@ if (item) {
         setOpen(false);
         fitPanel();
     });
-}
+});
