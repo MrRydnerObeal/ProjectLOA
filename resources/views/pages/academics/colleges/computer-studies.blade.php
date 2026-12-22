@@ -18,15 +18,23 @@
 @endphp
 
 @section('content')
-    <section id="top" class="relative isolate overflow-hidden bg-slate-100 text-indigo-950">
+    <section id="top" class="relative isolate overflow-hidden bg-indigo-950 text-white">
         <img src="{{ asset($media['heroBackgroundImage']) }}" alt="" class="absolute inset-0 -z-20 size-full object-cover object-[center_70%]">
-        <div class="absolute inset-0 -z-10 bg-white/65"></div>
+        <div class="absolute inset-0 -z-10 bg-gradient-to-r from-indigo-950/95 via-indigo-950/85 to-indigo-950/75"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 hidden text-indigo-100/15 xl:block">
+            <svg viewBox="0 0 500 300" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="size-full">
+                <path d="M58 2l38 22v44L58 90 20 68V24ZM202 42l38 22v44l-38 22-38-22V64ZM346 2l38 22v44l-38 22-38-22V24ZM106 158l38 22v44l-38 22-38-22v-44ZM298 158l38 22v44l-38 22-38-22v-44ZM442 108l38 22v44l-38 22-38-22v-44Z" />
+                <path d="M96 46h36v34h32M240 86h26v-40h42M384 46h28v40h27M144 202h42v-38h26M336 202h44v-34h24" />
+                <circle cx="132" cy="46" r="3" /><circle cx="298" cy="46" r="3" /><circle cx="412" cy="46" r="3" />
+                <circle cx="186" cy="164" r="3" /><circle cx="380" cy="168" r="3" />
+            </svg>
+        </div>
         <div class="mx-auto flex max-w-7xl items-start justify-between gap-5 px-4 sm:gap-10 sm:px-6 lg:px-8">
             <div class="min-w-0 flex-1 pt-10 pb-12 sm:pt-14 sm:pb-16">
-                <nav aria-label="Breadcrumb" class="text-xs font-medium tracking-[0.14em] text-indigo-800 uppercase">
+                <nav aria-label="Breadcrumb" class="text-xs font-medium tracking-[0.14em] text-indigo-200 uppercase">
                     <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <li><a href="{{ route('home') }}" class="underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Home</a></li>
-                        <li aria-hidden="true" class="text-indigo-500/70">/</li>
+                        <li aria-hidden="true" class="text-indigo-300/70">/</li>
                         <li>Academics</li>
                     </ol>
                 </nav>
@@ -69,7 +77,7 @@
 
     <div class="bg-[#fbfaf5]">
         <div class="mx-auto grid max-w-7xl gap-x-10 gap-y-12 px-4 pt-12 pb-14 sm:px-6 sm:pt-16 lg:grid-cols-[15rem_minmax(0,1fr)_22rem] lg:gap-x-10 lg:px-8 xl:grid-cols-[16rem_minmax(0,1fr)_24rem] xl:gap-x-12">
-            <aside aria-label="CCS personnel" class="space-y-8 text-center lg:sticky lg:top-28 lg:self-start">
+            <aside aria-label="CCS personnel" class="space-y-6 text-center lg:sticky lg:top-28 lg:self-start">
                 <figure>
                     <div class="mx-auto w-52 rounded-full border border-[#b8924a] p-1.5 lg:w-full">
                         <div class="aspect-square overflow-hidden rounded-full bg-slate-200">
@@ -83,21 +91,27 @@
                 </figure>
 
                 <section aria-labelledby="coordinator-title" class="border-t border-slate-200 pt-6">
-                    <div class="mx-auto w-28 rounded-full border border-[#b8924a] p-1">
-                        <div class="aspect-square overflow-hidden rounded-full bg-slate-200">
-                            <img src="{{ asset($media['coordinatorPortrait']) }}" alt="Portrait of {{ $coordinator['name'] }}" width="1200" height="1600" class="size-full object-cover object-top">
+                    <figure>
+                        <div class="mx-auto w-52 rounded-full border border-[#b8924a] p-1.5 lg:w-full">
+                            <div class="aspect-square overflow-hidden rounded-full bg-slate-200">
+                                <img src="{{ asset($media['coordinatorPortrait']) }}" alt="Portrait of {{ $coordinator['name'] }}" width="1200" height="1600" class="size-full object-cover object-top">
+                            </div>
                         </div>
-                    </div>
-                    <h2 id="coordinator-title" class="mt-3 text-xs font-semibold tracking-[0.14em] text-amber-700 uppercase">Program Coordinator</h2>
-                    <p class="mt-2 leading-snug font-semibold tracking-wide text-balance text-indigo-950">{{ $coordinator['name'] }}</p>
-                    <p class="mt-1 text-sm text-slate-600">{{ $coordinator['role'] }}</p>
-                    <a href="mailto:{{ $coordinator['email'] }}" class="mt-2 block text-sm font-medium text-indigo-800 underline decoration-indigo-200 underline-offset-4 hover:decoration-amber-400 [overflow-wrap:anywhere] {{ $focusRing }}">
-                        {{ $coordinator['email'] }}
-                    </a>
+                        <figcaption class="mt-5">
+                            <p id="coordinator-title" class="leading-snug font-semibold tracking-wide text-balance text-indigo-950">{{ $coordinator['name'] }}</p>
+                            <p class="mt-1 text-sm text-slate-600">{{ $coordinator['role'] }}</p>
+                            <a href="mailto:{{ $coordinator['email'] }}" class="mt-2 block break-words text-sm font-medium text-indigo-800 underline decoration-indigo-200 underline-offset-4 hover:decoration-amber-400 {{ $focusRing }}">
+                                {{ $coordinator['email'] }}
+                            </a>
+                        </figcaption>
+                    </figure>
                 </section>
             </aside>
 
-            <div class="space-y-12 sm:space-y-14">
+            <div class="relative isolate space-y-12 sm:space-y-14">
+                <img src="{{ asset($media['crestImage']) }}" alt="" aria-hidden="true" width="864" height="864"
+                    class="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-auto w-full max-w-[32rem] -translate-x-1/2 -translate-y-1/2 object-contain opacity-10 select-none">
+
                 <section id="vision" aria-labelledby="vision-title" class="scroll-mt-40">
                     <div class="flex items-center gap-3">
                         <h2 id="vision-title" class="font-display text-[1.6rem] leading-none font-semibold tracking-wide text-indigo-950 sm:text-[1.9rem]">VISION</h2>
@@ -235,8 +249,8 @@
                             <h3 class="mt-4 font-display text-lg font-semibold text-indigo-950">College of Computer Studies</h3>
                             <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ count($programs) }} undergraduate programs</p>
                             <a href="#top" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-indigo-800 underline decoration-indigo-200 underline-offset-4 hover:decoration-amber-400 {{ $focusRing }}">
-                                View college page
-                                <x-academics.icon name="arrow" class="size-4" />
+                                Back to top
+                                <x-academics.icon name="arrow" class="size-4 -rotate-90" />
                             </a>
                         </div>
                         <div class="border border-slate-200 bg-white p-5">
