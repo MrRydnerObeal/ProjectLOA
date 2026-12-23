@@ -106,10 +106,17 @@
             Lyceum of Alabang
         </a>
 
-        <button type="button" data-menu-toggle aria-expanded="false" aria-controls="main-menu"
-            class="cursor-pointer rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-indigo-700 xl:hidden">
-            Menu
-        </button>
+        <div class="flex items-center gap-2 xl:hidden">
+            <button type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search"
+                class="grid size-[38px] cursor-pointer place-items-center rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-indigo-700">
+                <svg class="size-[18px]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" /><path d="m13 13 4.25 4.25" stroke-linecap="round" /></svg>
+                <span class="sr-only">Search</span>
+            </button>
+            <button type="button" data-menu-toggle aria-expanded="false" aria-controls="main-menu"
+                class="cursor-pointer rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-indigo-700">
+                Menu
+            </button>
+        </div>
 
         <ul id="main-menu" data-menu class="hidden w-full flex-col gap-1 pt-3 xl:flex xl:w-auto xl:flex-row xl:items-center xl:gap-0 xl:pt-0">
             <li>
@@ -213,10 +220,21 @@
                 </li>
             @endforeach
 
+            {{-- Wide screens: search sits beside Login. Below xl the search button is next to Menu. --}}
+            <li class="hidden xl:block xl:pl-1">
+                <button type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search" title="Search (Ctrl+K)"
+                    class="grid size-9 cursor-pointer place-items-center rounded-md text-slate-700 transition-colors hover:bg-indigo-50 hover:text-indigo-900 focus-visible:outline-2 focus-visible:outline-indigo-700">
+                    <svg class="size-[18px]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" /><path d="m13 13 4.25 4.25" stroke-linecap="round" /></svg>
+                    <span class="sr-only">Search</span>
+                </button>
+            </li>
+
             <li class="pt-2 xl:pt-0 xl:pl-2">
                 <a href="{{ route('login') }}" @if (request()->routeIs('login')) aria-current="page" @endif
                     class="block rounded-md bg-indigo-900 px-4 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700">Login</a>
             </li>
         </ul>
     </nav>
+
+    <x-site-search />
 </header>
