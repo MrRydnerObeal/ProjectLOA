@@ -28,12 +28,12 @@
     @endphp
 
     {{-- Banner --}}
-    <section class="relative isolate overflow-hidden bg-indigo-950 text-white">
-        <img src="{{ asset('images/splash-bg.jpg') }}" alt="" class="absolute inset-0 -z-20 size-full object-cover object-[center_70%]">
+    <section data-banner class="relative isolate overflow-hidden bg-indigo-950 text-white">
+        <img data-banner-photo src="{{ asset('images/splash-bg.jpg') }}" alt="" class="absolute inset-0 -z-20 size-full object-cover object-[center_70%]">
         <div class="absolute inset-0 -z-10 bg-indigo-950/80"></div>
         {{-- Decorative line art, as on the Arts and Sciences banner but with the symbols from this college's seal:
              briefcase, globe, rising chart, light bulb, target, necktie, report (no text, hidden from screen readers). --}}
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 hidden text-indigo-200/20 xl:block">
+        <div data-banner-art aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 hidden text-indigo-200/20 xl:block">
             <svg viewBox="0 0 340 300" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="absolute -left-24 top-0 hidden min-[1440px]:block h-full w-auto">
                 <path d="M60 -12l53.7 31v62l-53.7 31l-53.7-31v-62Z" />
                 <path transform="translate(60 50)" d="M-22-10H22V18H-22ZM-8-10V-16H8V-10M-22 2H-4M4 2H22M-4-2H4V6H-4Z" />
@@ -59,25 +59,28 @@
 
         <div class="mx-auto flex max-w-7xl items-start justify-between gap-5 px-4 sm:gap-10 sm:px-6 lg:px-8">
             <div class="min-w-0 flex-1 pt-10 pb-12 sm:pt-14 sm:pb-16">
-                <nav aria-label="Breadcrumb" class="text-xs font-medium tracking-[0.14em] text-indigo-200 uppercase">
+                <nav data-banner-crumb aria-label="Breadcrumb" class="text-xs font-medium tracking-[0.14em] text-indigo-200 uppercase">
                     <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <li><a href="{{ route('home') }}" class="underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Home</a></li>
                         <li aria-hidden="true" class="text-indigo-300/70">/</li>
                         <li>Academics</li>
                     </ol>
                 </nav>
-                <h1 class="mt-8 font-display text-[1.75rem] leading-[1.08] font-semibold text-balance sm:text-[2.5rem] lg:text-5xl xl:text-[3.25rem]">COLLEGE OF BUSINESS ADMINISTRATION</h1>
-                <div class="mt-8 h-[3px] w-16 bg-amber-400"></div>
+                <h1 data-banner-title class="mt-8 font-display text-[1.75rem] leading-[1.08] font-semibold text-balance sm:text-[2.5rem] lg:text-5xl xl:text-[3.25rem]">COLLEGE OF BUSINESS ADMINISTRATION</h1>
+                <div data-banner-rule class="mt-8 h-[3px] w-16 bg-amber-400"></div>
             </div>
 
             {{-- College pennant, hung from the top edge. The frame trims the file's empty margin and follows the
                  pennant's outline, which also hides the stray marks left beside it in the file. --}}
-            <div class="relative aspect-[610/1062] w-24 shrink-0 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_71.4%,50%_100%,0_71.4%)] sm:w-36 lg:w-40">
-                <img src="{{ asset($banner) }}" alt="College of Business Administration emblem" width="832" height="1248"
-                    class="absolute top-[-8.57%] left-[-14.1%] h-auto w-[136.39%] max-w-none">
+            <div data-pennant class="relative aspect-[610/1062] w-24 shrink-0 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_71.4%,50%_100%,0_71.4%)] sm:w-36 lg:w-40">
+                <div data-pennant-roll class="absolute inset-0">
+                    <img src="{{ asset($banner) }}" alt="College of Business Administration emblem" width="832" height="1248"
+                        class="absolute top-[-8.57%] left-[-14.1%] h-auto w-[136.39%] max-w-none">
+                </div>
             </div>
         </div>
     </section>
+    @include('pages.academics.colleges.arts-and-sciences._banner-motion')
 
     {{-- Page index: desktop only and always in view. It sits under the 68px sticky site header. --}}
     <nav aria-label="On this page" class="sticky top-[68px] z-30 hidden border-b border-slate-200 bg-white lg:block">
@@ -183,12 +186,11 @@
                                 <x-academics.icon name="arrow" class="size-4 shrink-0" />
                             </a>
                         </div>
-                        {{-- One row per list (the PEOs, then one PILO list per major). On wide screens the heading and
-                             intro stay in view beside their list while it scrolls past. --}}
+                        {{-- One row per list (the PEOs, then one PILO list per major): heading and intro beside the list. --}}
                         <div class="divide-y divide-slate-200">
                             @foreach ($program['parts'] as $part)
                                 <div class="grid gap-x-12 gap-y-6 px-5 py-7 sm:px-8 sm:py-9 lg:grid-cols-[2fr_3fr]">
-                                    <div class="lg:sticky lg:top-40 lg:self-start">
+                                    <div>
                                         <h4 class="text-lg leading-snug font-semibold text-indigo-950">{{ $part['heading'] }}</h4>
                                         <p class="mt-2 text-slate-600 lg:border-l-2 lg:border-amber-400 lg:pl-4 lg:mt-3">{{ $part['intro'] }}</p>
                                     </div>

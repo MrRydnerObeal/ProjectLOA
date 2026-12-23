@@ -1,5 +1,5 @@
 {{-- Decorative line art for the Arts and Sciences banner (no text, hidden from screen readers). --}}
-<div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 hidden text-indigo-200/20 xl:block">
+<div data-banner-art aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 hidden text-indigo-200/20 xl:block">
     <svg viewBox="0 0 340 300" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="absolute -left-24 top-0 hidden min-[1440px]:block h-full w-auto">
         <g>
             <path d="M60.0 -12.0L113.7 19.0L113.7 81.0L60.0 112.0L6.3 81.0L6.3 19.0Z" />

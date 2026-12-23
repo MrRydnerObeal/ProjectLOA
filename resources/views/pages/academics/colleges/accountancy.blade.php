@@ -24,11 +24,11 @@
     @endphp
 
     {{-- Banner --}}
-    <section class="relative isolate overflow-hidden bg-indigo-950 text-white">
-        <img src="{{ asset('images/splash-bg.jpg') }}" alt="" class="absolute inset-0 -z-20 size-full object-cover object-[center_70%]">
+    <section data-banner class="relative isolate overflow-hidden bg-indigo-950 text-white">
+        <img data-banner-photo src="{{ asset('images/splash-bg.jpg') }}" alt="" class="absolute inset-0 -z-20 size-full object-cover object-[center_70%]">
         <div class="absolute inset-0 -z-10 bg-indigo-950/80"></div>
         {{-- Decorative line art, as on the Arts and Sciences banner but with accountancy symbols (no text, hidden from screen readers). --}}
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 hidden text-indigo-200/20 xl:block">
+        <div data-banner-art aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 hidden text-indigo-200/20 xl:block">
             <svg viewBox="0 0 340 300" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="absolute -left-24 top-0 hidden min-[1440px]:block h-full w-auto">
                 <path d="M60 -12l53.7 31v62l-53.7 31l-53.7-31v-62Z" />
                 <path transform="translate(60 50)" d="M-20-14A20 7 0 1 0 20-14A20 7 0 1 0-20-14M-20-14V-2C-20 7 20 7 20-2V-14M-20-2V10C-20 19 20 19 20 10V-2" />
@@ -54,24 +54,27 @@
 
         <div class="mx-auto flex max-w-7xl items-start justify-between gap-5 px-4 sm:gap-10 sm:px-6 lg:px-8">
             <div class="min-w-0 flex-1 pt-10 pb-12 sm:pt-14 sm:pb-16">
-                <nav aria-label="Breadcrumb" class="text-xs font-medium tracking-[0.14em] text-indigo-200 uppercase">
+                <nav data-banner-crumb aria-label="Breadcrumb" class="text-xs font-medium tracking-[0.14em] text-indigo-200 uppercase">
                     <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <li><a href="{{ route('home') }}" class="underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Home</a></li>
                         <li aria-hidden="true" class="text-indigo-300/70">/</li>
                         <li>Academics</li>
                     </ol>
                 </nav>
-                <h1 class="mt-8 font-display text-[1.75rem] leading-[1.08] font-semibold text-balance sm:text-[2.5rem] lg:text-5xl xl:text-[3.25rem]">COLLEGE OF ACCOUNTANCY</h1>
-                <div class="mt-8 h-[3px] w-16 bg-amber-400"></div>
+                <h1 data-banner-title class="mt-8 font-display text-[1.75rem] leading-[1.08] font-semibold text-balance sm:text-[2.5rem] lg:text-5xl xl:text-[3.25rem]">COLLEGE OF ACCOUNTANCY</h1>
+                <div data-banner-rule class="mt-8 h-[3px] w-16 bg-amber-400"></div>
             </div>
 
             {{-- College emblem, hung from the top edge. The frame trims the file's empty margin and follows the pennant's outline. --}}
-            <div class="relative aspect-[522/908] w-24 shrink-0 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_71.6%,50%_100%,0_71.6%)] sm:w-36 lg:w-40">
-                <img src="{{ asset($images . 'BANNER%20of%20College%20of%20Accountancy.png') }}" alt="College of Accountancy emblem" width="926" height="1088"
-                    class="absolute top-[-12.9%] left-[-58.2%] h-auto w-[177.4%] max-w-none">
+            <div data-pennant class="relative aspect-[522/908] w-24 shrink-0 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_71.6%,50%_100%,0_71.6%)] sm:w-36 lg:w-40">
+                <div data-pennant-roll class="absolute inset-0">
+                    <img src="{{ asset($images . 'BANNER%20of%20College%20of%20Accountancy.png') }}" alt="College of Accountancy emblem" width="926" height="1088"
+                        class="absolute top-[-12.9%] left-[-58.2%] h-auto w-[177.4%] max-w-none">
+                </div>
             </div>
         </div>
     </section>
+    @include('pages.academics.colleges.arts-and-sciences._banner-motion')
 
     {{-- Page index: desktop only and always in view. It sits under the 68px sticky site header. --}}
     <nav aria-label="On this page" class="sticky top-[68px] z-30 hidden border-b border-slate-200 bg-white lg:block">

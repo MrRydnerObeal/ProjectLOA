@@ -18,26 +18,29 @@
 @endphp
 
 @section('content')
-    <section id="top" class="relative isolate overflow-hidden bg-slate-100 text-indigo-950">
-        <img src="{{ asset($media['heroBackgroundImage']) }}" alt="" class="absolute inset-0 -z-20 size-full object-cover object-[center_70%]">
+    <section id="top" data-banner class="relative isolate overflow-hidden bg-slate-100 text-indigo-950">
+        <img data-banner-photo src="{{ asset($media['heroBackgroundImage']) }}" alt="" class="absolute inset-0 -z-20 size-full object-cover object-[center_70%]">
         <div class="absolute inset-0 -z-10 bg-white/65"></div>
         <div class="mx-auto flex max-w-7xl items-start justify-between gap-5 px-4 sm:gap-10 sm:px-6 lg:px-8">
             <div class="min-w-0 flex-1 pt-10 pb-12 sm:pt-14 sm:pb-16">
-                <nav aria-label="Breadcrumb" class="text-xs font-medium tracking-[0.14em] text-indigo-800 uppercase">
+                <nav data-banner-crumb aria-label="Breadcrumb" class="text-xs font-medium tracking-[0.14em] text-indigo-800 uppercase">
                     <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <li><a href="{{ route('home') }}" class="underline-offset-4 hover:text-indigo-950 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Home</a></li>
                         <li aria-hidden="true" class="text-indigo-500/70">/</li>
                         <li>Academics</li>
                     </ol>
                 </nav>
-                <h1 class="mt-8 font-display text-[1.75rem] leading-[1.08] font-semibold text-balance sm:text-[2.5rem] lg:text-5xl xl:text-[3.25rem]">COLLEGE OF COMPUTER STUDIES</h1>
-                <div class="mt-8 h-[3px] w-16 bg-amber-400"></div>
+                <h1 data-banner-title class="mt-8 font-display text-[1.75rem] leading-[1.08] font-semibold text-balance sm:text-[2.5rem] lg:text-5xl xl:text-[3.25rem]">COLLEGE OF COMPUTER STUDIES</h1>
+                <div data-banner-rule class="mt-8 h-[3px] w-16 bg-amber-400"></div>
             </div>
-            <div class="relative mt-0 aspect-[9/16] w-24 shrink-0 sm:w-36 lg:w-40">
-                <img src="{{ asset($media['bannerImage']) }}" alt="College of Computer Studies vertical banner" width="864" height="1536" class="size-full object-contain">
+            <div data-pennant class="relative mt-0 aspect-[9/16] w-24 shrink-0 sm:w-36 lg:w-40">
+                <div data-pennant-roll class="absolute inset-0">
+                    <img src="{{ asset($media['bannerImage']) }}" alt="College of Computer Studies vertical banner" width="864" height="1536" class="size-full object-contain">
+                </div>
             </div>
         </div>
     </section>
+    @include('pages.academics.colleges.arts-and-sciences._banner-motion')
 
     <nav aria-label="On this page" class="sticky top-[82px] z-30 border-b border-slate-200 bg-white shadow-sm lg:top-[68px]">
         <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:gap-8 lg:px-8">
